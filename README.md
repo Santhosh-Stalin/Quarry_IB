@@ -1,41 +1,78 @@
-<img src="website/logo.png" width="96" alt="Quarry logo">
+<div align="center">
+
+<img src="website/logo.png" width="120" height="127" alt="Quarry logo: an open book inside a hexagonal Q">
 
 # Quarry
 
-Quarry turns the IB past papers you already have into a question bank sorted by syllabus topic. Connect it to Claude or ChatGPT and ask for what you want to practise:
+**Stop redoing what you already know. Practise exactly what you don't.**
 
-> Build a 40 minute Physics HL worksheet on D.1 gravitational fields, with the mark scheme at the back.
+Quarry turns the IB past papers you already own into a question bank sorted by syllabus topic.<br>
+Ask Claude or ChatGPT for a topic and get a printable worksheet, with the mark scheme attached.
 
-[Website](https://quarry-ib.privaccc12.workers.dev/) · [Changelog](CHANGELOG.md) · Support: Quarry_support@proton.me
+[**Download for Windows**](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest) &nbsp;·&nbsp; [Website](https://quarry-ib.privaccc12.workers.dev/) &nbsp;·&nbsp; [Changelog](CHANGELOG.md) &nbsp;·&nbsp; [Email support](mailto:Quarry_support@proton.me)
 
-**Quarry includes no IB papers, mark schemes or subject guides.** You add your own copies, and the question bank is built on your computer. Quarry is not affiliated with or endorsed by the International Baccalaureate Organization.
+Physics &nbsp;·&nbsp; Chemistry &nbsp;·&nbsp; Mathematics: analysis and approaches &nbsp;·&nbsp; HL and SL
 
-## What it does
+</div>
 
-- Splits each paper into single questions and matches every question to its mark scheme
-- Tags each part of each question with a syllabus topic and a skill
-- Converts questions from older Physics and Chemistry papers to the 2025 syllabus topics
-- Builds printable PDF worksheets by topic, level, paper, year, time or marks
-- Remembers which questions you have done and which you got wrong
+---
 
-## Supported papers
+## You ask, Quarry finds it
 
-English papers from 2021 onwards, HL and SL:
+> Give me every HL Paper 2 question on D.1 that mentions escape speed.
 
-| Subject | Syllabus topics used |
-|---|---|
-| Physics | 2025 syllabus |
-| Chemistry | 2025 syllabus |
-| Mathematics: analysis and approaches | Current guide |
+> Build me a 40 minute Chemistry worksheet on equilibrium. Only questions I haven't done, mark scheme at the back.
 
-## Getting started on Windows
+> Make me a sheet from the questions I got wrong.
 
-1. Run `QuarrySetup-System.exe`.
-2. Open **Add papers to Quarry** from the Start menu and drop in your question papers and mark schemes.
-3. Press **Sort by topic** to tag them. This step needs [Claude Code](https://claude.com/claude-code).
-4. Ask Claude or ChatGPT for questions or a worksheet.
+No scrolling through twelve PDFs looking for one question. No second tab for the mark scheme. No screenshots pasted into a doc.
 
-## Running from source
+## Why it's different
+
+**It sorts by part.** A question that starts in kinematics and ends in energy shows up under both, with each part tagged separately.
+
+**It speaks both syllabuses.** Physics and Chemistry changed for May 2025. Quarry converts questions from older papers to the new topics, so one search covers both:
+
+| Your 2019-style topic | Where Quarry files it |
+|:--|:--|
+| 2.4 Momentum and impulse | A.2 Forces and momentum |
+| 3.2 Modelling a gas | B.3 Gas laws |
+| 7.1 Discrete energy and radioactivity | Split between E.1 and E.3, part by part |
+| 7.3 Structure of matter | Marked legacy-only, kept out of your worksheets |
+
+**It remembers.** Mark a question right, partly right or wrong. Your next worksheet can skip what you've nailed and bring back what you haven't.
+
+**It runs on your computer.** Your papers, your question bank and your progress stay on your PC. When you ask a question, your AI app sees the questions Quarry hands it.
+
+## Up and running in four steps
+
+1. **Install.** Download [`QuarrySetup-System.exe`](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest) and run it. Python is included.
+2. **Drop in your papers.** Open **Add papers to Quarry** from the Start menu. File names don't matter: it reads each cover and pairs every paper with its mark scheme.
+3. **Sort by topic.** One button. This step uses [Claude Code](https://claude.com/claude-code) and counts against your Claude plan.
+4. **Ask.** Open Claude or ChatGPT and ask for a worksheet.
+
+## Bring your own papers
+
+Quarry ships empty. It includes **no IB papers, mark schemes or subject guides**: you add copies you already have, for your own study. Quarry is not affiliated with or endorsed by the International Baccalaureate Organization.
+
+## What's next
+
+- [x] Physics, Chemistry and Maths AA
+- [x] Worksheets, progress tracking and old-to-new syllabus conversion
+- [ ] More subjects
+- [ ] Fixes and security tools
+- [ ] **Quarry Explainer:** shows exactly where you lost each mark and why, linked to topic notes and formula derivations. No made-up grade predictions.
+
+## Built by one person
+
+This is a solo project. I'm committed to fixing bugs and maintaining Quarry for six months, though progress won't always be a straight line. If a paper reads badly or a mark scheme looks wrong, [tell me](mailto:Quarry_support@proton.me) which paper and which question.
+
+---
+
+<details>
+<summary><b>For developers</b></summary>
+
+<br>
 
 Needs Python 3.11.
 
@@ -45,28 +82,22 @@ python pipeline/quarry_import.py   # add papers
 python server/ib_server.py         # start the MCP server (stdio)
 ```
 
-See [server/README.md](server/README.md) for connecting it to an AI app.
+Connecting it to an AI app: [server/README.md](server/README.md).
 
-## Building the installer
-
-Needs Inno Setup 6.
+Building the installer (needs Inno Setup 6):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build.ps1 -NoData
 ```
 
-This builds `installer\output\QuarrySetup-System.exe`, the edition without any papers or question data.
-
-## Layout
-
 | Folder | Contents |
-|---|---|
+|:--|:--|
 | `pipeline/` | Paper identification, splitting, mark scheme matching, tagging |
 | `server/` | The MCP server and worksheet builder |
 | `taxonomy/` | Syllabus topics and the old-to-new topic mapping |
 | `installer/` | Windows installer and hosting setup |
 | `website/` | The project website (static HTML) |
 
-## Project status
+</details>
 
-Quarry is made by one developer, who is committed to fixing bugs and maintaining it for six months. Progress won't always be linear. Planned next: more subjects, then fixes and security tools, then an explainer that shows where you lost each mark.
+MIT licensed. See [LICENSE](LICENSE).
