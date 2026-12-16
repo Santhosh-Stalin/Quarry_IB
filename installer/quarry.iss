@@ -40,6 +40,7 @@ Source: "..\Test papers\*"; DestDir: "{app}\Test papers"; Excludes: "physics_hl_
 Source: "..\Physics, 2025.pdf"; DestDir: "{app}"; Flags: ignoreversion
 #endif
 Source: "..\requirements.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 ; private copy of Python with the packages, so nothing else needs installing
 Source: "build\python\*"; DestDir: "{app}\python"; Flags: recursesubdirs ignoreversion
 Source: "register_claude.py"; DestDir: "{app}\installer"; Flags: ignoreversion

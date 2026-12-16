@@ -10,6 +10,9 @@
 - Support for older Chemistry Paper 3 papers.
 - Project website.
 
+### Changed
+- Quarry is licensed under the GNU AGPL v3, to match PyMuPDF, which the installer includes.
+
 ### Fixed
 - When a question part cannot be located in its mark scheme, the full mark scheme is shown in place of a trimmed one.
 

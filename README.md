@@ -47,6 +47,9 @@ No scrolling through twelve PDFs looking for one question. No second tab for the
 ## Up and running in four steps
 
 1. **Install.** Download [`QuarrySetup-System.exe`](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest) and run it. Python is included.
+
+   > Windows may say "Windows protected your PC", because the installer isn't code signed yet. Click **More info**, then **Run anyway**.
+
 2. **Drop in your papers.** Open **Add papers to Quarry** from the Start menu. File names don't matter: it reads each cover and pairs every paper with its mark scheme.
 3. **Sort by topic.** One button. This step uses [Claude Code](https://claude.com/claude-code) and counts against your Claude plan.
 4. **Ask.** Open Claude or ChatGPT and ask for a worksheet.
@@ -100,4 +103,4 @@ powershell -ExecutionPolicy Bypass -File installer\build.ps1 -NoData
 
 </details>
 
-MIT licensed. See [LICENSE](LICENSE).
+Licensed under the [GNU AGPL v3](LICENSE).
