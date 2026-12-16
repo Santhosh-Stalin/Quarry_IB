@@ -15,6 +15,8 @@ Physics &nbsp;·&nbsp; Chemistry &nbsp;·&nbsp; Mathematics: analysis and approa
 
 </div>
 
+> **Quarry is in public beta.** It works, but some papers will split badly or get the wrong mark scheme. Check anything that looks off, and [tell me](mailto:Quarry_support@proton.me) which paper and which question.
+
 ---
 
 ## You ask, Quarry finds it
