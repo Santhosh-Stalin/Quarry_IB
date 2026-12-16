@@ -68,6 +68,10 @@ Quarry ships empty. It includes **no IB papers, mark schemes or subject guides**
 - [ ] Fixes and security tools
 - [ ] **Quarry Explainer:** shows exactly where you lost each mark and why, linked to topic notes and formula derivations. No made-up grade predictions.
 
+## Become a beta tester
+
+Use Quarry for a week, tell me what broke and what annoyed you, and I'll give you early access to new features as I build them. [Email me to join](mailto:Quarry_support@proton.me?subject=Quarry%20beta%20tester) with the subjects you take.
+
 ## Built by one person
 
 This is a solo project. I'm committed to fixing bugs and maintaining Quarry for six months, though progress won't always be a straight line. If a paper reads badly or a mark scheme looks wrong, [tell me](mailto:Quarry_support@proton.me) which paper and which question.
