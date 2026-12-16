@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 (December 2026)
+
+### Fixed
+- A worksheet trimmed to one topic could leave out an earlier part that a kept part depends on, such as "using your answer to (a)", which made the question unanswerable. The earlier part is now included with its answer from the mark scheme, and is not scored. Dependencies are detected from part references, "hence", and numbers reused between mark scheme answers.
+
 ## 1.1.0 (December 2026)
 
 ### Added

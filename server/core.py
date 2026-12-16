@@ -4,6 +4,8 @@ No MCP dependency here, so it can be tested on its own. ib_server.py wraps these
 as MCP tools for Claude Desktop.
 """
 import json
+import re
+import unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -495,6 +497,133 @@ class Sheet:
         return hi
 
 
+# ---------------------------------------------------------------- parts that depend on other parts
+# Trimming a question to one topic can drop a part that a kept part relies on ("using your answer to (a)", "hence").
+# Those parts are put back as given context: the part as it was asked, with its mark scheme answer, not scored.
+
+_REF_ONE = r"(?:\([a-h]\)\s*(?:\([ivx]+\))?|\([ivx]+\))"
+_REF = re.compile(r"(?i)\b(?:in|to|from|of|using|use|parts?)\s+(?:parts?\s+)?(" + _REF_ONE +
+                  r"(?:\s*(?:,|and/or|and|or|&)\s*" + _REF_ONE + r")*)")
+_HENCE = re.compile(r"(?i)(?<!and )\bhence\b")
+
+
+_NUM = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)?")
+# constants, unit factors and atomic masses: two parts both using one of these says nothing about a dependency
+_COMMON_NUMBERS = {
+    "9.8", "9.81", "6.67", "8.31", "1.60", "1.6", "3.00", "6.63", "1.38", "6.02", "8.99", "5.67", "1.66", "9.11",
+    "1.67", "1.673", "1.675", "4.18", "2.99", "8.85", "1.26", "3.14", "273", "298", "100", "1000", "3600", "931.5",
+    "931", "22.7", "1.00", "1.0", "2.0", "0.5", "0.50", "1.5", "180", "360", "365", "96500", "96485",
+    "1.01", "12.01", "14.01", "16.00", "18.02", "22.99", "24.31", "26.98", "28.09", "30.97", "32.07", "35.45",
+    "39.10", "40.08", "44.01", "55.85", "63.55", "65.38", "79.90", "107.87", "126.90"}
+
+
+def _telling_numbers(text):
+    """Numbers specific enough that seeing the same one in two places probably isn't a coincidence."""
+    text = re.sub(r"\[\s*\d+\s*(?:max)?\s*\]", " ", unicodedata.normalize("NFKC", text or ""))
+    out = set()
+    for m in _NUM.findall(text):
+        n = m.replace(",", ".")
+        digits = n.replace(".", "").lstrip("0")
+        if n in _COMMON_NUMBERS or len(digits) < 2 or ("." not in n and len(digits.rstrip("0")) < 3):
+            continue
+        out.add(n)
+    return out
+
+
+def _number_dependencies(q):
+    """{part label: earlier parts whose answer it silently reuses}: a number that first appears in an earlier part's
+    mark scheme, isn't given in the question, and turns up again in this part's mark scheme."""
+    ms = q.get("mark_scheme_text") or {}
+    given, first_seen, deps = _telling_numbers(q.get("question_text")), {}, {}
+    for p in q.get("parts") or []:
+        lab = p["label"]
+        mine = _telling_numbers(ms.get(lab)) - given
+        deps[lab] = {first_seen[n] for n in mine if n in first_seen}
+        for n in mine:
+            first_seen.setdefault(n, lab)
+    return deps
+
+
+def part_dependencies(q):
+    """{part label: set of earlier part labels it relies on}, read from the question text. If the text can't be
+    split into its parts, every part is assumed to rely on all earlier ones: showing too much is the safe error."""
+    parts = q.get("parts") or []
+    labels = [p["label"] for p in parts]
+    chunks = re.split(r"\[\s*\d+\s*\]", q.get("question_text", ""))[:-1]
+    if len(chunks) != len(parts):
+        return {lab: set(labels[:i]) for i, lab in enumerate(labels)}
+    deps, reused = {}, _number_dependencies(q)
+    for i, (lab, text) in enumerate(zip(labels, chunks)):
+        found, explicit = set(), False
+        for m in _REF.finditer(text):
+            letter = lab.split("(")[0]
+            for ref in re.findall(_REF_ONE, m.group(1), flags=re.I):
+                bits = re.findall(r"\(([a-z]+)\)", ref.lower())
+                if re.fullmatch(r"[a-h]", bits[0]):
+                    letter = bits[0]
+                    sub_ = bits[1] if len(bits) > 1 else None
+                else:
+                    sub_ = bits[0]
+                explicit = True
+                target = f"{letter}({sub_})" if sub_ else letter
+                found |= {e for e in labels[:i] if e == target or (not sub_ and e.startswith(letter + "("))}
+        if i and not explicit and _HENCE.search(text):
+            found.add(labels[i - 1])
+        deps[lab] = found | reused.get(lab, set())
+    return deps
+
+
+def context_parts(q, keep):
+    """Labels of dropped parts that the kept parts need, following chains ((c) needs (b), (b) needs (a))."""
+    parts = q.get("parts") or []
+    kept = {p["label"] for p in parts if keep(p) or not p.get("removable")}
+    deps = part_dependencies(q)
+    need, todo = set(), list(kept)
+    while todo:
+        for d in deps.get(todo.pop(), ()):
+            if d not in kept and d not in need:
+                need.add(d)
+                todo.append(d)
+    return need
+
+
+def _answer_box_top(img, a_px, b_px):
+    """First long horizontal rule inside the rows a_px..b_px (the top of the answer box), or b_px."""
+    dark = img.crop((0, a_px, img.width, b_px)).convert("L").point(lambda v: 1 if v < 160 else 0)
+    data, w = dark.tobytes(), img.width
+    for y in range(b_px - a_px):
+        if data[y * w:(y + 1) * w].count(1) > 0.6 * w:
+            return a_px + max(y - 2, 0)
+    return b_px
+
+
+def _given_answer(q, part, width):
+    """The mark scheme row for a part, under a label, as an image `width` px wide."""
+    from PIL import Image as PILImage, ImageDraw, ImageFont
+    rows, lay, ms = q.get("mark_scheme_rows") or {}, q.get("mark_scheme_layout"), q.get("mark_scheme_images")
+    row = None
+    if ms and lay and part["label"] in rows:
+        src = PILImage.open(Path(q["dir"]) / ms[0]).convert("RGB")
+        a, b = rows[part["label"]]
+        row = src.crop((0, int(a * lay["zoom"]), src.width, min(int(b * lay["zoom"]), src.height)))
+        row = row.resize((int(width * 0.9), max(int(row.height * width * 0.9 / row.width), 1)))
+    size = max(int(width / 58), 14)
+    try:
+        font = ImageFont.load_default(size=size)
+    except TypeError:
+        font = ImageFont.load_default()
+    name = _part_label(part["label"])
+    text = (f"Given: the answer to {name}, from the mark scheme. You do not need to work this out." if row
+            else f"{name} is needed for a later part. Its answer could not be found; check the full mark scheme.")
+    head = size + 22
+    out = PILImage.new("RGB", (width, head + (row.height + 12 if row else 0)), "white")
+    x = int(width * 0.05)
+    ImageDraw.Draw(out).text((x, 8), text, fill=(23, 61, 122), font=font)
+    if row:
+        out.paste(row, (x, head))
+    return out
+
+
 def _merge(ranges, gap=1.0):
     out = []
     for a, b in sorted(ranges):
@@ -589,6 +718,38 @@ def _stack_rows(png, zoom, ranges, out_path, gap_px=14):
     return out_path
 
 
+def _stack_with_context(q, png, kept, context, out_path, gap_px=14):
+    """Like _stack_rows, but each context part loses its empty answer box and gains its answer."""
+    from PIL import Image as PILImage
+    src = PILImage.open(png).convert("RGB")
+    zoom = q.get("image_zoom", 2.5)
+    px = lambda v: min(max(int(round(v * zoom)), 0), src.height)
+    ctx = sorted((p for p in q["parts"] if p["label"] in context and "y0" in p), key=lambda p: p["y0"])
+    pieces = []
+    for a, b in kept:
+        y = a
+        for p in ctx:
+            if not (a - 1 <= p["y0"] < b):
+                continue
+            top, end = max(p["y0"], y), min(p["y1"], b)
+            box = _answer_box_top(src, px(top), px(end))
+            if box > px(y):
+                pieces.append(src.crop((0, px(y), src.width, box)))
+            pieces.append(_given_answer(q, p, src.width))
+            y = end
+        if px(b) - px(y) > 6:
+            pieces.append(src.crop((0, px(y), src.width, px(b))))
+    if not pieces:
+        return None
+    out = PILImage.new("RGB", (src.width, sum(p.height for p in pieces) + gap_px * (len(pieces) - 1)), "white")
+    y = 0
+    for piece in pieces:
+        out.paste(piece, (0, y))
+        y += piece.height + gap_px
+    out.save(out_path)
+    return out_path
+
+
 def trimmed_question_image(q, keep, tmp):
     """The question image with the parts for which keep(part) is false removed. Returns
     (path, trimmed?). Falls back to the full image for multiple choice, or when part positions
@@ -596,11 +757,16 @@ def trimmed_question_image(q, keep, tmp):
     full = Path(q["dir"]) / q["question_images"][0]
     if not q.get("parts") or "image_height_pt" not in q or not any("y0" in p for p in q["parts"]):
         return full, False
-    kept, removed_any = _kept_ranges(q, keep, full)
-    if not removed_any:
+    context = context_parts(q, keep)
+    kept, removed_any = _kept_ranges(q, lambda p: keep(p) or p["label"] in context, full)
+    if not removed_any and not context:
         return full, False
     tmp.mkdir(parents=True, exist_ok=True)
-    out = _stack_rows(full, q.get("image_zoom", 2.5), kept, tmp / f'{q["id"]}.png')
+    out_path = tmp / f'{q["id"]}.png'
+    if context:
+        out = _stack_with_context(q, full, kept, context, out_path)
+    else:
+        out = _stack_rows(full, q.get("image_zoom", 2.5), kept, out_path)
     return (out, True) if out else (full, False)
 
 
@@ -761,6 +927,7 @@ def build_worksheet(topic, papers=None, years=None, sessions=None, level=None,
         if keep:
             img, trimmed = trimmed_question_image(q, keep, tmp)
         shown = [p for p in q.get("parts", []) if (not trimmed) or keep(p) or not p.get("removable")]
+        given = context_parts(q, keep) if trimmed else set()
         n_lines = len(shown) if q.get("type") != "mcq" else len(q["topics"])
         sheet.ensure_block(52 + n_lines * 12, img)
         role = "main topic" if q["role"] == "primary" else "secondary topic"
@@ -786,8 +953,12 @@ def build_worksheet(topic, papers=None, years=None, sessions=None, level=None,
                 part = "" if p["label"] == "-" else _part_label(p["label"]) + " "
                 lines.append((f'{part}[{p["marks"]}]  '
                               + "  |  ".join(tags), on_p))
+            for p in q.get("parts", []):
+                if p["label"] in given:
+                    lines.append((f'{_part_label(p["label"])}  included with its answer, because a later part needs '
+                                  'it. Not scored.', False))
             if trimmed:
-                lines.append(("Parts that are not on this worksheet are left out.", False))
+                lines.append(("Other parts that are not on this worksheet are left out.", False))
             sheet.part_list(lines)
         sheet.text(f'This question is a {role} match.', size=8, color=MUTED, gap=2)
         sheet.image(img)
