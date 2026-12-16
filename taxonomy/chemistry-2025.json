@@ -1,0 +1,373 @@
+[
+  {
+    "code": "S1.1",
+    "theme": "Models of the particulate nature of matter",
+    "title": "Introduction to the particulate nature of matter",
+    "hl_only": false,
+    "content_sl": [
+      "elements, compounds and mixtures; separating mixtures (solvation, filtration, recrystallization, evaporation, distillation, paper chromatography); homogeneous and heterogeneous mixtures",
+      "kinetic molecular theory; states of matter and changes of state; state symbols (s, l, g, aq)",
+      "temperature in kelvin as a measure of average kinetic energy; Celsius and Kelvin conversion"
+    ],
+    "content_hl": []
+  },
+  {
+    "code": "S1.2",
+    "theme": "Models of the particulate nature of matter",
+    "title": "The nuclear atom",
+    "hl_only": false,
+    "content_sl": [
+      "nuclear symbol; protons, neutrons, electrons in atoms and ions",
+      "isotopes; relative atomic mass from isotope abundances"
+    ],
+    "content_hl": [
+      "mass spectra and relative atomic mass from isotopic composition"
+    ]
+  },
+  {
+    "code": "S1.3",
+    "theme": "Models of the particulate nature of matter",
+    "title": "Electron configurations",
+    "hl_only": false,
+    "content_sl": [
+      "emission spectra; electromagnetic spectrum (colour, wavelength, frequency, energy); continuous and line spectra",
+      "hydrogen line emission spectrum as evidence for discrete energy levels",
+      "main energy levels, maximum 2n^2 electrons",
+      "s, p, d, f sublevels; shapes of s and p orbitals",
+      "Aufbau principle, Hund's rule, Pauli exclusion principle; electron configurations and orbital diagrams up to Z = 36 (Cr and Cu exceptions)"
+    ],
+    "content_hl": [
+      "convergence limit and ionization; trends and discontinuities in first ionization energy; calculating first IE from spectral data",
+      "successive ionization energies and the group of an element"
+    ]
+  },
+  {
+    "code": "S1.4",
+    "theme": "Models of the particulate nature of matter",
+    "title": "Counting particles by mass: the mole",
+    "hl_only": false,
+    "content_sl": [
+      "the mole and the Avogadro constant",
+      "relative atomic mass Ar and relative formula mass Mr",
+      "molar mass; n = m/M; particles, moles and mass",
+      "empirical and molecular formulas; percentage composition by mass",
+      "molar concentration; n = CV; g dm-3 and mol dm-3; dilution and standard solutions",
+      "Avogadro's law; mole ratio and volume of gases"
+    ],
+    "content_hl": []
+  },
+  {
+    "code": "S1.5",
+    "theme": "Models of the particulate nature of matter",
+    "title": "Ideal gases",
+    "hl_only": false,
+    "content_sl": [
+      "ideal gas model assumptions",
+      "deviation of real gases at low temperature and high pressure",
+      "molar volume at STP; relationships between T, P and V and their graphs",
+      "ideal gas equation PV = nRT and combined gas law"
+    ],
+    "content_hl": []
+  },
+  {
+    "code": "S2.1",
+    "theme": "Models of bonding and structure",
+    "title": "The ionic model",
+    "hl_only": false,
+    "content_sl": [
+      "cations and anions; ion charge from electron configuration; transition element ions",
+      "ionic bond; formulas and names of ionic compounds, polyatomic ions (NH4+, OH-, NO3-, HCO3-, CO3 2-, SO4 2-, PO4 3-)",
+      "ionic lattices; physical properties (volatility, conductivity, solubility); lattice enthalpy, ion radius and charge"
+    ],
+    "content_hl": []
+  },
+  {
+    "code": "S2.2",
+    "theme": "Models of bonding and structure",
+    "title": "The covalent model",
+    "hl_only": false,
+    "content_sl": [
+      "covalent bond; octet rule; Lewis formulas (up to four electron pairs per atom, fewer than octet)",
+      "single, double and triple bonds; bond length and bond strength",
+      "coordination bonds",
+      "VSEPR model; electron domain and molecular geometry for up to four domains; bond angles",
+      "bond polarity and electronegativity; molecular polarity and net dipole",
+      "covalent network structures: silicon, silicon dioxide, allotropes of carbon (diamond, graphite, fullerenes, graphene)",
+      "intermolecular forces: London (dispersion), dipole-induced dipole, dipole-dipole, hydrogen bonding",
+      "relative strengths of intermolecular forces; physical properties of covalent substances",
+      "chromatography (paper, TLC); retardation factor RF"
+    ],
+    "content_hl": [
+      "resonance structures and delocalization",
+      "benzene structure and resonance",
+      "expanded octets (five and six electron domains)",
+      "formal charge and preferred Lewis formula",
+      "sigma and pi bonds",
+      "hybridization (sp, sp2, sp3)"
+    ]
+  },
+  {
+    "code": "S2.3",
+    "theme": "Models of bonding and structure",
+    "title": "The metallic model",
+    "hl_only": false,
+    "content_sl": [
+      "metallic bond (lattice of cations and delocalized electrons); conductivity and malleability; uses of metals",
+      "strength of metallic bonding; melting point trends of s and p block metals"
+    ],
+    "content_hl": [
+      "delocalized d-electrons; melting point and conductivity of transition elements"
+    ]
+  },
+  {
+    "code": "S2.4",
+    "theme": "Models of bonding and structure",
+    "title": "From models to materials",
+    "hl_only": false,
+    "content_sl": [
+      "bonding continuum and the bonding triangle; position of a compound from electronegativity data",
+      "alloys and non-directional bonding",
+      "polymers: monomers and plastics; addition polymers from alkenes"
+    ],
+    "content_hl": [
+      "condensation polymers (polyamides and polyesters)"
+    ]
+  },
+  {
+    "code": "S3.1",
+    "theme": "Classification of matter",
+    "title": "The periodic table: classification of elements",
+    "hl_only": false,
+    "content_sl": [
+      "periods, groups and blocks; metals, metalloids and non-metals",
+      "period number and valence electrons; electron configuration from position in the table; alkali metals, halogens, transition elements, noble gases",
+      "periodicity: atomic radius, ionic radius, ionization energy, electron affinity, electronegativity",
+      "group 1 and group 17 trends; reactions of group 1 metals with water and halogens with halide ions",
+      "metal oxides (basic) to non-metal oxides (acidic); acid rain and ocean acidification",
+      "oxidation states"
+    ],
+    "content_hl": [
+      "discontinuities in first ionization energy as evidence for sublevels",
+      "properties of transition elements (variable oxidation state, high melting points, magnetism, catalysis, coloured compounds, complex ions)",
+      "variable oxidation states explained by close successive ionization energies; electron configurations of first-row transition metal ions",
+      "colour of transition element complexes (d-orbital splitting); colour wheel"
+    ]
+  },
+  {
+    "code": "S3.2",
+    "theme": "Classification of matter",
+    "title": "Functional groups: classification of organic compounds",
+    "hl_only": false,
+    "content_sl": [
+      "formulas of organic compounds (empirical, molecular, structural, skeletal, stereochemical); 3D models",
+      "functional groups (halogeno, hydroxyl, carbonyl, carboxyl, alkoxy, amino, amido, ester, phenyl); saturated and unsaturated",
+      "homologous series and general formulas",
+      "trends in melting and boiling points along a homologous series",
+      "IUPAC nomenclature (up to six carbons, one functional group)",
+      "structural isomers (branched, position, functional group); primary, secondary, tertiary"
+    ],
+    "content_hl": [
+      "stereoisomers: cis-trans isomerism, chiral carbon, enantiomers, optical activity",
+      "mass spectrometry fragmentation of organic compounds",
+      "infrared spectra and functional groups",
+      "1H NMR spectroscopy: number of signals, chemical shift, integration",
+      "splitting patterns (singlet, doublet, triplet, quartet)",
+      "combining data from different techniques to determine a structure"
+    ]
+  },
+  {
+    "code": "R1.1",
+    "theme": "What drives chemical reactions?",
+    "title": "Measuring enthalpy changes",
+    "hl_only": false,
+    "content_sl": [
+      "energy transfer between system and surroundings; heat and temperature",
+      "endothermic and exothermic reactions",
+      "relative stability of reactants and products; energy profiles",
+      "standard enthalpy change; calorimetry Q = mc dT and dH = -Q/n"
+    ],
+    "content_hl": []
+  },
+  {
+    "code": "R1.2",
+    "theme": "What drives chemical reactions?",
+    "title": "Energy cycles in reactions",
+    "hl_only": false,
+    "content_sl": [
+      "bond enthalpies and enthalpy change of a reaction",
+      "Hess's law"
+    ],
+    "content_hl": [
+      "standard enthalpy of combustion and formation",
+      "calculating enthalpy change from formation or combustion data",
+      "Born-Haber cycles; lattice enthalpy"
+    ]
+  },
+  {
+    "code": "R1.3",
+    "theme": "What drives chemical reactions?",
+    "title": "Energy from fuels",
+    "hl_only": false,
+    "content_sl": [
+      "combustion reactions of hydrocarbons, alcohols and other fuels",
+      "incomplete combustion (carbon monoxide and carbon)",
+      "fossil fuels; carbon dioxide and the greenhouse effect",
+      "biofuels; renewable and non-renewable energy; photosynthesis",
+      "fuel cells (hydrogen and methanol)"
+    ],
+    "content_hl": []
+  },
+  {
+    "code": "R1.4",
+    "theme": "What drives chemical reactions?",
+    "title": "Entropy and spontaneity",
+    "hl_only": true,
+    "content_sl": [],
+    "content_hl": [
+      "entropy as dispersal of matter and energy; calculating dS from standard entropy values",
+      "Gibbs energy: dG = dH - TdS",
+      "spontaneity, sign of dG, temperature at which a reaction becomes spontaneous",
+      "dG and equilibrium: dG = dG(standard) + RT ln Q and dG(standard) = -RT ln K"
+    ]
+  },
+  {
+    "code": "R2.1",
+    "theme": "How much, how fast and how far?",
+    "title": "How much? The amount of chemical change",
+    "hl_only": false,
+    "content_sl": [
+      "chemical equations and state symbols",
+      "mole ratios: reacting masses, volumes and concentrations",
+      "limiting reactant; theoretical and experimental yield",
+      "percentage yield",
+      "atom economy and green chemistry"
+    ],
+    "content_hl": []
+  },
+  {
+    "code": "R2.2",
+    "theme": "How much, how fast and how far?",
+    "title": "How fast? The rate of chemical change",
+    "hl_only": false,
+    "content_sl": [
+      "rate of reaction and tangents to concentration-time graphs",
+      "collision theory; effect of temperature and collision geometry",
+      "factors affecting rate (pressure, concentration, surface area, temperature, catalyst)",
+      "activation energy; Maxwell-Boltzmann distribution curves",
+      "catalysts and alternative pathways; enzymes"
+    ],
+    "content_hl": [
+      "reaction mechanisms, rate-determining step, intermediates and transition states",
+      "energy profiles for multistep reactions",
+      "molecularity of elementary steps",
+      "rate equations from experimental data",
+      "order of reaction; zero, first and second order graphs",
+      "rate constant and its units",
+      "Arrhenius equation and its linear form",
+      "Arrhenius factor and activation energy from data"
+    ]
+  },
+  {
+    "code": "R2.3",
+    "theme": "How much, how fast and how far?",
+    "title": "How far? The extent of chemical change",
+    "hl_only": false,
+    "content_sl": [
+      "dynamic equilibrium",
+      "equilibrium law and equilibrium constant expression K",
+      "magnitude of K and extent of reaction; reverse reactions",
+      "Le Chatelier's principle; effect on K and equilibrium composition"
+    ],
+    "content_hl": [
+      "reaction quotient Q and direction of change",
+      "equilibrium composition calculations from K",
+      "K and Gibbs energy: dG(standard) = -RT ln K"
+    ]
+  },
+  {
+    "code": "R3.1",
+    "theme": "What are the mechanisms of chemical change?",
+    "title": "Proton transfer reactions",
+    "hl_only": false,
+    "content_sl": [
+      "Bronsted-Lowry acids and bases; conjugate acid-base pairs; amphiprotic species",
+      "pH scale and calculations; [H+]",
+      "ion product of water Kw; acidic, neutral and basic solutions",
+      "strong and weak acids and bases",
+      "neutralization reactions (acids with metal oxides, hydroxides, carbonates, hydrogencarbonates)",
+      "pH curves for strong acid-strong base neutralization; titration"
+    ],
+    "content_hl": [
+      "pOH and interconversion of pH, pOH, [H+], [OH-]",
+      "Ka, Kb, pKa and pKb",
+      "Ka x Kb = Kw",
+      "pH of salt solutions (hydrolysis of ions)",
+      "pH curves for weak/strong combinations (buffer region, pH = pKa)",
+      "acid-base indicators and pKa",
+      "choosing an indicator for a titration; end point and equivalence point",
+      "buffer solutions: composition and action",
+      "pH of buffer solutions (Henderson-Hasselbalch type calculations)"
+    ]
+  },
+  {
+    "code": "R3.2",
+    "theme": "What are the mechanisms of chemical change?",
+    "title": "Electron transfer reactions",
+    "hl_only": false,
+    "content_sl": [
+      "oxidation and reduction (electrons, oxidation states, oxygen, hydrogen); oxidizing and reducing agents",
+      "half-equations and redox equations",
+      "relative ease of oxidation and reduction; metals and aqueous metal ions; halogens",
+      "acids reacting with reactive metals",
+      "anode and cathode; voltaic and electrolytic cells",
+      "primary (voltaic) cells and salt bridges",
+      "secondary (rechargeable) cells",
+      "electrolytic cells; electrolysis of molten salts",
+      "oxidation of alcohols (primary and secondary) and organic oxidation",
+      "reduction of carboxylic acids, aldehydes and ketones",
+      "reduction of alkenes and alkynes by hydrogen"
+    ],
+    "content_hl": [
+      "standard hydrogen electrode and standard electrode potentials",
+      "standard cell potential and spontaneity",
+      "dG(standard) = -nF E(cell)",
+      "electrolysis of aqueous solutions (competing reactions, water)",
+      "electroplating"
+    ]
+  },
+  {
+    "code": "R3.3",
+    "theme": "What are the mechanisms of chemical change?",
+    "title": "Electron sharing reactions",
+    "hl_only": false,
+    "content_sl": [
+      "radicals (unpaired electron)",
+      "homolytic fission, initiation step (fish-hook arrows)",
+      "radical substitution of alkanes with halogens: propagation and termination"
+    ],
+    "content_hl": []
+  },
+  {
+    "code": "R3.4",
+    "theme": "What are the mechanisms of chemical change?",
+    "title": "Electron-pair sharing reactions",
+    "hl_only": false,
+    "content_sl": [
+      "nucleophiles",
+      "nucleophilic substitution (leaving group)",
+      "heterolytic fission; curly arrows",
+      "electrophiles",
+      "electrophilic addition of alkenes with water, halogens and hydrogen halides"
+    ],
+    "content_hl": [
+      "Lewis acids and bases",
+      "coordination bond formation in Lewis acid-base reactions",
+      "ligands and complex ions of transition elements; charge of a complex ion",
+      "SN1 and SN2 mechanisms of halogenoalkanes",
+      "effect of leaving group on substitution rate",
+      "mechanisms of electrophilic addition of symmetrical alkenes",
+      "carbocation stability and Markovnikov's rule",
+      "electrophilic substitution of benzene"
+    ]
+  }
+]

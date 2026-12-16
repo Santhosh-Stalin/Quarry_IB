@@ -1,0 +1,832 @@
+[
+ {
+  "code": "M1.1",
+  "theme": "Number and algebra",
+  "title": "Standard form (a x 10^k)",
+  "hl_only": false,
+  "content_sl": [
+   "Operations with numbers in the form a × 10k where 1 ≤a < 10 and k is an integer."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M1.2",
+  "theme": "Number and algebra",
+  "title": "Arithmetic sequences and series, sigma notation",
+  "hl_only": false,
+  "content_sl": [
+   "Arithmetic sequences and series. Use of the formulae for the nth term and the sum of the first n terms of the sequence. Use of sigma notation for sums of arithmetic sequences. Applications. Analysis, interpretation and prediction where a model is not perfectly arithmetic in real life."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M1.3",
+  "theme": "Number and algebra",
+  "title": "Geometric sequences and series, sigma notation",
+  "hl_only": false,
+  "content_sl": [
+   "Geometric sequences and series. Use of the formulae for the n th term and the sum of Use of sigma notation for the sums of geometric sequences. Applications."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M1.4",
+  "theme": "Number and algebra",
+  "title": "Financial applications: compound interest, depreciation",
+  "hl_only": false,
+  "content_sl": [
+   "Financial applications of geometric sequences and series: • compound interest • annual depreciation."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M1.5",
+  "theme": "Number and algebra",
+  "title": "Integer exponent laws, introduction to logarithms",
+  "hl_only": false,
+  "content_sl": [
+   "Laws of exponents with integer exponents. Introduction to logarithms with base 10 and e. Numerical evaluation of logarithms using technology."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M1.6",
+  "theme": "Number and algebra",
+  "title": "Simple deductive proof (LHS to RHS)",
+  "hl_only": false,
+  "content_sl": [
+   "Simple deductive proof, numerical and algebraic; how to lay out a left-hand side to right-hand side (LHS to RHS) proof. The symbols and notation for equality and identity."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M1.7",
+  "theme": "Number and algebra",
+  "title": "Rational exponents, laws of logarithms, change of base, exponential equations",
+  "hl_only": false,
+  "content_sl": [
+   "Laws of exponents with rational exponents. Laws of logarithms. logaxy = logax + logay logax logaxm = mlogax for a,   x,   y > 0 Change of base of a logarithm. logax = logbx logba, for a,   b,   x > 0 Solving exponential equations, including using logarithms."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M1.8",
+  "theme": "Number and algebra",
+  "title": "Sum of infinite convergent geometric series",
+  "hl_only": false,
+  "content_sl": [
+   "Sum of infinite convergent geometric sequences."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M1.9",
+  "theme": "Number and algebra",
+  "title": "Binomial theorem, positive integer n",
+  "hl_only": false,
+  "content_sl": [
+   "The binomial theorem: expansion of (a + b)n, n ∈ℕ. n Use of Pascal’s triangle and C r."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M1.10",
+  "theme": "Number and algebra",
+  "title": "Counting principles, permutations, combinations; binomial theorem for rational n",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Counting principles, including permutations and combinations. Extension of the binomial theorem to fractional and negative indices, ie (a + b)n,   n ∈ℚ."
+  ]
+ },
+ {
+  "code": "M1.11",
+  "theme": "Number and algebra",
+  "title": "Partial fractions",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Partial fractions."
+  ]
+ },
+ {
+  "code": "M1.12",
+  "theme": "Number and algebra",
+  "title": "Complex numbers: Cartesian form, conjugate, modulus, argument, Argand diagram",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Complex numbers: the number i, where i2 = −1. Cartesian form z = a + bi; the terms real part, imaginary part, conjugate, modulus and argument. The complex plane."
+  ]
+ },
+ {
+  "code": "M1.13",
+  "theme": "Number and algebra",
+  "title": "Complex numbers: polar (modulus-argument) and Euler form",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Modulus–argument (polar) form: z = r(cosθ + isinθ) = rcisθ. Euler form: z = reiθ Sums, products and quotients in Cartesian, polar or Euler forms and their geometric interpretation."
+  ]
+ },
+ {
+  "code": "M1.14",
+  "theme": "Number and algebra",
+  "title": "Complex conjugate roots, De Moivre's theorem, powers and roots of complex numbers",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Complex conjugate roots of quadratic and polynomial equations with real coefficients. De Moivre’s theorem and its extension to rational Powers and roots of complex numbers."
+  ]
+ },
+ {
+  "code": "M1.15",
+  "theme": "Number and algebra",
+  "title": "Proof by induction, contradiction, counterexample",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Proof by mathematical induction. Proof by contradiction. Use of a counterexample to show that a statement is not always true."
+  ]
+ },
+ {
+  "code": "M1.16",
+  "theme": "Number and algebra",
+  "title": "Systems of linear equations (unique, infinite or no solution)",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Solutions of systems of linear equations (a including cases where there is a unique solution, an infinite number of solutions or no solution."
+  ]
+ },
+ {
+  "code": "M2.1",
+  "theme": "Functions",
+  "title": "Straight lines: gradient, intercepts, parallel and perpendicular",
+  "hl_only": false,
+  "content_sl": [
+   "Different forms of the equation of a straight line. Gradient; intercepts. Lines with gradients m1 and m2 Parallel lines m1 = m2. Perpendicular lines m1 × m2 = −1."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M2.2",
+  "theme": "Functions",
+  "title": "Functions: domain, range, notation, informal inverse",
+  "hl_only": false,
+  "content_sl": [
+   "Concept of a function, domain, range and graph. Function notation, for example f (x),   v(t),   C(n). The concept of a function as a mathematical model. Informal concept that an inverse function reverses or undoes the effect of a function. Inverse function as a reflection in the line y = x, and the notation f −1(x)."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M2.3",
+  "theme": "Functions",
+  "title": "Graphs of functions, sketching",
+  "hl_only": false,
+  "content_sl": [
+   "The graph of a function; its equation y = f (x). Creating a sketch from information given or a context, including transferring a graph from screen to paper. Using technology to graph functions including their sums and differences."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M2.4",
+  "theme": "Functions",
+  "title": "Key features of graphs, intersections (technology)",
+  "hl_only": false,
+  "content_sl": [
+   "Determine key features of graphs. Finding the point of intersection of two curves or lines using technology."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M2.5",
+  "theme": "Functions",
+  "title": "Composite, identity and inverse functions",
+  "hl_only": false,
+  "content_sl": [
+   "Composite functions. Identity function. Finding the inverse function f −1(x)."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M2.6",
+  "theme": "Functions",
+  "title": "Quadratic function: forms, vertex, axis of symmetry",
+  "hl_only": false,
+  "content_sl": [
+   "The quadratic function f (x) = ax2 + bx + c: its graph, y -intercept (0, c). Axis of symmetry. The form f (x) = a(x −p)(x −q), x- intercepts (p, 0) and (q, 0). The form f (x) = a (x −h)2 + k, vertex (h, k)."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M2.7",
+  "theme": "Functions",
+  "title": "Quadratic equations and inequalities, discriminant",
+  "hl_only": false,
+  "content_sl": [
+   "Solution of quadratic equations and inequalities. The quadratic formula. The discriminant Δ = b2 −4ac and the nature of the roots, that is, two distinct real roots, two equal real roots, no real roots."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M2.8",
+  "theme": "Functions",
+  "title": "Reciprocal and linear rational functions, asymptotes",
+  "hl_only": false,
+  "content_sl": [
+   "The reciprocal function f (x) = 1 x, x ≠0: its graph and self-inverse nature. Rational functions of the form f (x) = ax + b cx + d and their graphs. Equations of vertical and horizontal asymptotes."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M2.9",
+  "theme": "Functions",
+  "title": "Exponential and logarithmic functions and graphs",
+  "hl_only": false,
+  "content_sl": [
+   "Exponential functions and their graphs: f (x) = ax, a > 0, f (x) = ex Logarithmic functions and their graphs: f (x) = logax, x > 0, f (x) = lnx, x > 0."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M2.10",
+  "theme": "Functions",
+  "title": "Solving equations graphically and analytically",
+  "hl_only": false,
+  "content_sl": [
+   "Solving equations, both graphically and analytically. Example: e2x −5ex + 4 = 0 . Use of technology to solve a variety of equations, including those where there is no appropriate analytic approach. Applications of graphing skills and solving equations that relate to real-life situations."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M2.11",
+  "theme": "Functions",
+  "title": "Transformations of graphs",
+  "hl_only": false,
+  "content_sl": [
+   "Transformations of graphs. Translations: y = f (x) + b; y = f (x −a). Reflections (in both axes): y = −f (x); y = f ( −x). Vertical stretch with scale factor p: y = pf (x). Horizontal stretch with scale factor 1 q: y = f (qx). Composite transformations."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M2.12",
+  "theme": "Functions",
+  "title": "Polynomials: factor and remainder theorems, sum and product of roots",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Polynomial functions, their graphs and equations; zeros, roots and factors. The factor and remainder theorems. Sum and product of the roots of polynomial equations."
+  ]
+ },
+ {
+  "code": "M2.13",
+  "theme": "Functions",
+  "title": "Rational functions with quadratic numerator or denominator",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Rational functions of the form cx2 + dx + e, and f (x) = ax2 + bx + c ax + b f (x) = dx + e"
+  ]
+ },
+ {
+  "code": "M2.14",
+  "theme": "Functions",
+  "title": "Odd and even functions, inverse with domain restriction, self-inverse",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Odd and even functions. Finding the inverse function, f −1(x), including domain restriction. Self-inverse functions."
+  ]
+ },
+ {
+  "code": "M2.15",
+  "theme": "Functions",
+  "title": "Inequalities g(x) >= f(x)",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Solutions of g(x) ≥f (x), both graphically and analytically."
+  ]
+ },
+ {
+  "code": "M2.16",
+  "theme": "Functions",
+  "title": "Modulus graphs and transformations |f(x)|, f(|x|), 1/f(x), [f(x)]^2; modulus equations",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "The graphs of the functions, y = |f (x)| and f (x),   y = f (ax + b),   y = [f (x)]2. y = f (|x|),   y = Solution of modulus equations and inequalities."
+  ]
+ },
+ {
+  "code": "M3.1",
+  "theme": "Geometry and trigonometry",
+  "title": "3D distance and midpoint, volume and surface area of solids, angles in 3D",
+  "hl_only": false,
+  "content_sl": [
+   "The distance between two points in three- dimensional space, and their midpoint. Volume and surface area of three-dimensional solids including right-pyramid, right cone, sphere, hemisphere and combinations of these solids. The size of an angle between two intersecting lines or between a line and a plane."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M3.2",
+  "theme": "Geometry and trigonometry",
+  "title": "Right and non-right triangle trigonometry: sine rule, cosine rule, area",
+  "hl_only": false,
+  "content_sl": [
+   "Use of sine, cosine and tangent ratios to find the sides and angles of right-angled triangles. The sine rule: a b c sinA = sinB = sinC. The cosine rule: c2 = a2 + b2 −2abcosC; cosC = a2 + b2 −c2 . 2ab Area of a triangle as 1 2absinC."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M3.3",
+  "theme": "Geometry and trigonometry",
+  "title": "Applications of trigonometry: elevation, bearings, diagrams",
+  "hl_only": false,
+  "content_sl": [
+   "Applications of right and non-right angled trigonometry, including Pythagoras’s theorem. Construction of labelled diagrams from written statements."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M3.4",
+  "theme": "Geometry and trigonometry",
+  "title": "Radians, arc length, sector area",
+  "hl_only": false,
+  "content_sl": [
+   "The circle: radian measure of angles; length of an arc; area of a sector."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M3.5",
+  "theme": "Geometry and trigonometry",
+  "title": "Unit circle, exact trigonometric values, ambiguous case",
+  "hl_only": false,
+  "content_sl": [
+   "Definition of cosθ, sinθ in terms of the unit circle. Definition of tanθ as sinθ cosθ. Exact values of trigonometric ratios of 0, π 6, π 4, π 3, π and their multiples."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M3.6",
+  "theme": "Geometry and trigonometry",
+  "title": "Pythagorean and double angle identities",
+  "hl_only": false,
+  "content_sl": [
+   "The Pythagorean identity cos2θ + sin2θ = 1. Double angle identities for sine and cosine. The relationship between trigonometric ratios."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M3.7",
+  "theme": "Geometry and trigonometry",
+  "title": "Circular functions and their graphs, sinusoidal models",
+  "hl_only": false,
+  "content_sl": [
+   "The circular functions sinx, cosx, and tanx; amplitude, their periodic nature, and their graphs Composite functions of the form f (x) = asin(b(x + c)) + d. Transformations. Real-life contexts."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M3.8",
+  "theme": "Geometry and trigonometry",
+  "title": "Solving trigonometric equations in an interval",
+  "hl_only": false,
+  "content_sl": [
+   "Solving trigonometric equations in a finite interval, both graphically and analytically. Equations leading to quadratic equations in sinx, cosx or tanx."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M3.9",
+  "theme": "Geometry and trigonometry",
+  "title": "Reciprocal and inverse trigonometric functions",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Definition of the reciprocal trigonometric ratios secθ, cosecθ and cotθ. Pythagorean identities: 1 + tan2θ = sec2θ 1 + cot2θ = cosec2θ The inverse functions f (x) = arcsinx, f (x) = arccosx, f (x) = arctanx; their domains and ranges; their graphs."
+  ]
+ },
+ {
+  "code": "M3.10",
+  "theme": "Geometry and trigonometry",
+  "title": "Compound angle identities, tan double angle",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Compound angle identities. Double angle identity for tan."
+  ]
+ },
+ {
+  "code": "M3.11",
+  "theme": "Geometry and trigonometry",
+  "title": "Symmetry relationships of trigonometric functions",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Relationships between trigonometric functions and the symmetry properties of their graphs."
+  ]
+ },
+ {
+  "code": "M3.12",
+  "theme": "Geometry and trigonometry",
+  "title": "Vectors: position, displacement, components, geometric proofs",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Concept of a vector; position vectors; displacement vectors. Representation of vectors using directed line segments. Base vectors i,   j,   k. Components of a vector: v1 v2 v = = v1i + v2 j + v3k. v3 Algebraic and geometric approaches to the following: • the sum and difference of two vectors the zero vector 0, the vector −v • • multiplication by a scalar, kv, parallel vectors magnitude of a vector, |v|; unit vectors, v • |v| →= a,   OB →= b • position vectors OA →= b −a • displacement vector AB Proofs of geometrical properties using vectors."
+  ]
+ },
+ {
+  "code": "M3.13",
+  "theme": "Geometry and trigonometry",
+  "title": "Scalar product, angle between vectors",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "The definition of the scalar product of two vectors. The angle between two vectors. Perpendicular vectors; parallel vectors."
+  ]
+ },
+ {
+  "code": "M3.14",
+  "theme": "Geometry and trigonometry",
+  "title": "Vector equation of a line, kinematics with vectors",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Vector equation of a line in two and three dimensions: r = a + λb. The angle between two lines. Simple applications to kinematics."
+  ]
+ },
+ {
+  "code": "M3.15",
+  "theme": "Geometry and trigonometry",
+  "title": "Coincident, parallel, intersecting and skew lines",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Coincident, parallel, intersecting and skew lines, distinguishing between these cases. Points of intersection."
+  ]
+ },
+ {
+  "code": "M3.16",
+  "theme": "Geometry and trigonometry",
+  "title": "Vector product and its geometric meaning",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "The definition of the vector product of two vectors. Properties of the vector product. Geometric interpretation of | v × w |"
+  ]
+ },
+ {
+  "code": "M3.17",
+  "theme": "Geometry and trigonometry",
+  "title": "Equations of planes",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Vector equations of a plane: r = a + λb + μc, where b and c are non-parallel vectors within the plane. r · n = a · n, where n is a normal to the plane and a is the position vector of a point on the plane. Cartesian equation of a plane ax + by + cz = d."
+  ]
+ },
+ {
+  "code": "M3.18",
+  "theme": "Geometry and trigonometry",
+  "title": "Intersections and angles of lines and planes",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Intersections of: a line with a plane; two planes; three planes. Angle between: a line and a plane; two planes."
+  ]
+ },
+ {
+  "code": "M4.1",
+  "theme": "Statistics and probability",
+  "title": "Sampling, data types, bias, outliers",
+  "hl_only": false,
+  "content_sl": [
+   "Concepts of population, sample, random sample, discrete and continuous data. Reliability of data sources and bias in sampling. Interpretation of outliers. Sampling techniques and their effectiveness."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M4.2",
+  "theme": "Statistics and probability",
+  "title": "Data presentation: histograms, cumulative frequency, box plots",
+  "hl_only": false,
+  "content_sl": [
+   "Presentation of data (discrete and continuous): frequency distributions (tables). Histograms. Cumulative frequency; cumulative frequency graphs; use to find median, quartiles, percentiles, range and interquartile range (IQR). Production and understanding of box and whisker diagrams."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M4.3",
+  "theme": "Statistics and probability",
+  "title": "Central tendency and dispersion (mean, median, standard deviation)",
+  "hl_only": false,
+  "content_sl": [
+   "Measures of central tendency (mean, median and mode). Estimation of mean from grouped data. Modal class. Measures of dispersion (interquartile range, standard deviation and variance). Effect of constant changes on the original data. Quartiles of discrete data."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M4.4",
+  "theme": "Statistics and probability",
+  "title": "Linear correlation and regression of y on x",
+  "hl_only": false,
+  "content_sl": [
+   "Linear correlation of bivariate data. Pearson’s product-moment correlation coefficient, r. Scatter diagrams; lines of best fit, by eye, passing through the mean point. Use of the equation of the regression line for prediction purposes. Interpret the meaning of the parameters, a and b, in a linear regression y = ax + b."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M4.5",
+  "theme": "Statistics and probability",
+  "title": "Probability basics, sample space, complements, expected occurrences",
+  "hl_only": false,
+  "content_sl": [
+   "Concepts of trial, outcome, equally likely outcomes, relative frequency, sample space (U) and event. The probability of an event A is P(A) = n(A) n(U). The complementary events A and A′ (not A). Expected number of occurrences."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M4.6",
+  "theme": "Statistics and probability",
+  "title": "Combined, mutually exclusive, conditional and independent events; Venn and tree diagrams",
+  "hl_only": false,
+  "content_sl": [
+   "Use of Venn diagrams, tree diagrams, sample space diagrams and tables of outcomes to calculate probabilities. Combined events: P(A ∪B) = P(A) + P(B) −P(A ∩B). Mutually exclusive events: P(A ∩B) = 0. Conditional probability: P(A|B) = P(A ∩B) . P(B) Independent events: P(A ∩B) = P(A)P(B)."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M4.7",
+  "theme": "Statistics and probability",
+  "title": "Discrete random variables, expected value",
+  "hl_only": false,
+  "content_sl": [
+   "Concept of discrete random variables and their probability distributions. Expected value (mean), for discrete data. Applications."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M4.8",
+  "theme": "Statistics and probability",
+  "title": "Binomial distribution",
+  "hl_only": false,
+  "content_sl": [
+   "Binomial distribution. Mean and variance of the binomial distribution."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M4.9",
+  "theme": "Statistics and probability",
+  "title": "Normal distribution",
+  "hl_only": false,
+  "content_sl": [
+   "The normal distribution and curve. Properties of the normal distribution. Diagrammatic representation. Normal probability calculations. Inverse normal calculations"
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M4.10",
+  "theme": "Statistics and probability",
+  "title": "Regression line of x on y",
+  "hl_only": false,
+  "content_sl": [
+   "Equation of the regression line of x on y. Use of the equation for prediction purposes."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M4.11",
+  "theme": "Statistics and probability",
+  "title": "Formal conditional probability and independence",
+  "hl_only": false,
+  "content_sl": [
+   "Formal definition and use of the formulae: P(A|B) = P(A ∩B) for conditional probabilities, and P(B) P(A|B) = P(A) = P(A|B′) for independent events."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M4.12",
+  "theme": "Statistics and probability",
+  "title": "Standardised normal variable, unknown mean or standard deviation",
+  "hl_only": false,
+  "content_sl": [
+   "Standardization of normal variables (z- values). Inverse normal calculations where mean and standard deviation are unknown."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M4.13",
+  "theme": "Statistics and probability",
+  "title": "Bayes' theorem",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Use of Bayes’ theorem for a maximum of three events."
+  ]
+ },
+ {
+  "code": "M4.14",
+  "theme": "Statistics and probability",
+  "title": "Variance of discrete and continuous random variables, probability density functions",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Variance of a discrete random variable. Continuous random variables and their probability density functions. Mode and median of continuous random variables. Mean, variance and standard deviation of both discrete and continuous random variables. The effect of linear transformations of X."
+  ]
+ },
+ {
+  "code": "M5.1",
+  "theme": "Calculus",
+  "title": "Limits and the derivative as gradient and rate of change",
+  "hl_only": false,
+  "content_sl": [
+   "Introduction to the concept of a limit. Derivative interpreted as gradient function and as rate of change."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M5.2",
+  "theme": "Calculus",
+  "title": "Increasing and decreasing functions",
+  "hl_only": false,
+  "content_sl": [
+   "Increasing and decreasing functions. Graphical interpretation of f ′(x) > 0, f ′(x) = 0, f ′(x) < 0."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M5.3",
+  "theme": "Calculus",
+  "title": "Differentiating polynomials (integer powers)",
+  "hl_only": false,
+  "content_sl": [
+   "Derivative of f (x) = axn is f ′(x) = anxn −1, n ∈ℤ The derivative of functions of the form f (x) = axn + bxn −1 . . . . where all exponents are integers."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M5.4",
+  "theme": "Calculus",
+  "title": "Tangents and normals",
+  "hl_only": false,
+  "content_sl": [
+   "Tangents and normals at a given point, and their equations."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M5.5",
+  "theme": "Calculus",
+  "title": "Introduction to integration, area under a curve with technology",
+  "hl_only": false,
+  "content_sl": [
+   "Introduction to integration as anti-differentiation of functions of the form f (x) = axn + bxn −1 + ...., where n ∈ℤ,   n ≠−1 Anti-differentiation with a boundary condition to determine the constant term. Definite integrals using technology. Area of a region enclosed by a curve y = f (x) and the x -axis, where f (x) > 0."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M5.6",
+  "theme": "Calculus",
+  "title": "Derivatives of x^n, sin, cos, e^x, ln x; chain, product, quotient rules",
+  "hl_only": false,
+  "content_sl": [
+   "Derivative of xn (n ∈ℚ), sinx, cosx, ex and lnx. Differentiation of a sum and a multiple of these functions. The chain rule for composite functions. The product and quotient rules."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M5.7",
+  "theme": "Calculus",
+  "title": "Second derivative, relationship between f, f' and f''",
+  "hl_only": false,
+  "content_sl": [
+   "The second derivative. Graphical behaviour of functions, including the relationship between the graphs of f , f ′ and f ″."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M5.8",
+  "theme": "Calculus",
+  "title": "Maxima, minima, optimisation, points of inflexion",
+  "hl_only": false,
+  "content_sl": [
+   "Local maximum and minimum points. Testing for maximum and minimum. Optimization. Points of inflexion with zero and non-zero gradients. At a point of inflexion, f ″(x) = 0 and changes sign"
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M5.9",
+  "theme": "Calculus",
+  "title": "Kinematics: displacement, velocity, acceleration",
+  "hl_only": false,
+  "content_sl": [
+   "Kinematic problems involving displacement s, velocity v, acceleration a and total distance travelled."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M5.10",
+  "theme": "Calculus",
+  "title": "Indefinite integrals, reverse chain rule, substitution by inspection",
+  "hl_only": false,
+  "content_sl": [
+   "Indefinite integral of xn (n ∈ℚ), sinx, cosx, 1 x and ex. The composites of any of these with the linear function ax + b. Integration by inspection (reverse chain rule) or by substitution for expressions of the form: ∫kg′(x)f (g(x))dx."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M5.11",
+  "theme": "Calculus",
+  "title": "Definite integrals, areas enclosed by curves",
+  "hl_only": false,
+  "content_sl": [
+   "Definite integrals, including analytical approach. Areas of a region enclosed by a curve y = f (x) and the x-axis, where f (x) can be positive or negative, without the use of technology. Areas between curves."
+  ],
+  "content_hl": []
+ },
+ {
+  "code": "M5.12",
+  "theme": "Calculus",
+  "title": "Continuity, differentiability, first principles, higher derivatives",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Informal understanding of continuity and differentiability of a function at a point. Understanding of limits (convergence and divergence). Definition of derivative from first principles f (x + h) −f (x) f ′(x) = lim . h h →0 Higher derivatives."
+  ]
+ },
+ {
+  "code": "M5.13",
+  "theme": "Calculus",
+  "title": "Limits with l'Hopital's rule or Maclaurin series",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "f (x) The evaluation of limits of the form lim g(x) and x →a f (x) lim g(x) using l’Hôpital’s rule or the Maclaurin x →∞ series. Repeated use of l’Hôpital’s rule."
+  ]
+ },
+ {
+  "code": "M5.14",
+  "theme": "Calculus",
+  "title": "Implicit differentiation, related rates, optimisation",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Implicit differentiation. Related rates of change. Optimisation problems."
+  ]
+ },
+ {
+  "code": "M5.15",
+  "theme": "Calculus",
+  "title": "Derivatives and integrals of tan, sec, a^x, log_a, arc functions; partial fraction integrals",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Derivatives of tanx,   secx,   cosecx,   cotx,   ax, logax, arcsinx, arccosx, arctanx. Indefinite integrals of the derivatives of any of the above functions. The composites of any of these with a linear function. Use of partial fractions to rearrange the integrand. ∫"
+  ]
+ },
+ {
+  "code": "M5.16",
+  "theme": "Calculus",
+  "title": "Integration by substitution and by parts",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Integration by substitution. Integration by parts. Repeated integration by parts."
+  ]
+ },
+ {
+  "code": "M5.17",
+  "theme": "Calculus",
+  "title": "Area with the y-axis, volumes of revolution",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Area of the region enclosed by a curve and the y- axis in a given interval. Volumes of revolution about the x-axis or y-axis."
+  ]
+ },
+ {
+  "code": "M5.18",
+  "theme": "Calculus",
+  "title": "First order differential equations: Euler, separable, homogeneous, integrating factor",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "First order differential equations. Numerical solution of dy dx = f (x, y) using Euler’s method. Variables separable. Homogeneous differential equation dy dx = f (y x) using the substitution y = vx. Solution of y′ + P(x)y = Q(x), using the integrating factor."
+  ]
+ },
+ {
+  "code": "M5.19",
+  "theme": "Calculus",
+  "title": "Maclaurin series",
+  "hl_only": true,
+  "content_sl": [],
+  "content_hl": [
+   "Maclaurin series to obtain expansions for ex,   sinx,   cosx,   ln(1 + x),   (1 + x)p, p ∈ℚ. Use of simple substitution, products, integration and differentiation to obtain other series. Maclaurin series developed from differential equations."
+  ]
+ }
+]

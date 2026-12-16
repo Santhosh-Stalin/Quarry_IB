@@ -1,0 +1,595 @@
+{
+ "from": "IB Physics 2016 guide (exams up to Nov 2024)",
+ "to": "IB Physics 2025 guide",
+ "status": "Physics rows verified against the 2025 guide and the changes document; a question on legacy_only content is tagged legacy-only",
+ "rows": [
+  {
+   "old": [
+    "1.1",
+    "1.2"
+   ],
+   "title": "Measurements, uncertainties and errors",
+   "hl_only": false,
+   "option": false,
+   "to": [],
+   "skills": [
+    "T3",
+    "I2"
+   ],
+   "legacy_only": false,
+   "split": false,
+   "note": "not a topic any more; taught in context"
+  },
+  {
+   "old": [
+    "1.3"
+   ],
+   "title": "Vectors and scalars",
+   "hl_only": false,
+   "option": false,
+   "to": [],
+   "skills": [
+    "T3"
+   ],
+   "legacy_only": false,
+   "split": false,
+   "note": "used inside A.1, A.2"
+  },
+  {
+   "old": [
+    "2.1"
+   ],
+   "title": "Motion",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "A.1"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "2.2"
+   ],
+   "title": "Forces",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "A.2"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "2.3"
+   ],
+   "title": "Work, energy, power",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "A.3"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "2.4"
+   ],
+   "title": "Momentum and impulse",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "A.2"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "3.1"
+   ],
+   "title": "Thermal concepts",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "B.1"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "3.2"
+   ],
+   "title": "Modelling a gas",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "B.3"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "4.1"
+   ],
+   "title": "Oscillations",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "C.1"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "4.2",
+    "4.3"
+   ],
+   "title": "Travelling waves, wave characteristics",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "C.2"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "4.4"
+   ],
+   "title": "Wave behaviour",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "C.3"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": "4.4 maps to C.3 EXCEPT polarization and Malus's law, which are NOT in the 2025 syllabus: tag those legacy-only (per-part if inside a longer question)"
+  },
+  {
+   "old": [
+    "4.5"
+   ],
+   "title": "Standing waves",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "C.4"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "5.1"
+   ],
+   "title": "Electric fields",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "D.2"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "5.2"
+   ],
+   "title": "Heating effect of currents",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "B.5"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "5.3"
+   ],
+   "title": "Electric cells",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "B.5"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": "Kirchhoff's laws, secondary cells, terminal potential difference (by name; internal resistance stays)"
+  },
+  {
+   "old": [
+    "5.4"
+   ],
+   "title": "Magnetic effects of currents",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "D.3",
+    "D.2"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": true,
+   "note": ""
+  },
+  {
+   "old": [
+    "6.1"
+   ],
+   "title": "Circular motion",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "A.2"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "6.2"
+   ],
+   "title": "Newton's law of gravitation",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "D.1"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "7.1"
+   ],
+   "title": "Discrete energy and radioactivity",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "E.1",
+    "E.3"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": true,
+   "note": "split: spectra to E.1, decay to E.3"
+  },
+  {
+   "old": [
+    "7.2"
+   ],
+   "title": "Nuclear reactions",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "E.3",
+    "E.4",
+    "E.5"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": true,
+   "note": "split"
+  },
+  {
+   "old": [
+    "7.3"
+   ],
+   "title": "Structure of matter",
+   "hl_only": false,
+   "option": false,
+   "to": [],
+   "skills": [],
+   "legacy_only": true,
+   "split": false,
+   "note": "quarks, leptons, hadrons, conservation laws, exchange particles, Feynman diagrams, Higgs"
+  },
+  {
+   "old": [
+    "8.1"
+   ],
+   "title": "Energy sources",
+   "hl_only": false,
+   "option": false,
+   "to": [],
+   "skills": [],
+   "legacy_only": true,
+   "split": false,
+   "note": "renewable and non-renewable sources, power stations, wind, hydro. Exception: \"energy density of the fuel sources\" is in A.3; fission plant parts are E.4"
+  },
+  {
+   "old": [
+    "8.2"
+   ],
+   "title": "Thermal energy transfer",
+   "hl_only": false,
+   "option": false,
+   "to": [
+    "B.1",
+    "B.2"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": true,
+   "note": "split: black body and radiation to B.1, albedo and greenhouse to B.2"
+  },
+  {
+   "old": [
+    "9.1"
+   ],
+   "title": "Simple harmonic motion",
+   "hl_only": true,
+   "option": false,
+   "to": [
+    "C.1"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "9.2"
+   ],
+   "title": "Single-slit diffraction",
+   "hl_only": true,
+   "option": false,
+   "to": [
+    "C.3"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "9.3"
+   ],
+   "title": "Interference",
+   "hl_only": true,
+   "option": false,
+   "to": [
+    "C.3"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": "thin-film interference"
+  },
+  {
+   "old": [
+    "9.4"
+   ],
+   "title": "Resolution",
+   "hl_only": true,
+   "option": false,
+   "to": [],
+   "skills": [],
+   "legacy_only": true,
+   "split": false,
+   "note": "Rayleigh criterion, resolvance"
+  },
+  {
+   "old": [
+    "9.5"
+   ],
+   "title": "Doppler effect",
+   "hl_only": true,
+   "option": false,
+   "to": [
+    "C.5"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "10.1"
+   ],
+   "title": "Describing fields",
+   "hl_only": true,
+   "option": false,
+   "to": [
+    "D.1",
+    "D.2"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": true,
+   "note": "split"
+  },
+  {
+   "old": [
+    "10.2"
+   ],
+   "title": "Fields at work",
+   "hl_only": true,
+   "option": false,
+   "to": [
+    "D.1",
+    "D.2"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": true,
+   "note": "split: orbits and escape speed to D.1, electric potential to D.2"
+  },
+  {
+   "old": [
+    "11.1"
+   ],
+   "title": "Electromagnetic induction",
+   "hl_only": true,
+   "option": false,
+   "to": [
+    "D.4"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": ""
+  },
+  {
+   "old": [
+    "11.2"
+   ],
+   "title": "Power generation and transmission",
+   "hl_only": true,
+   "option": false,
+   "to": [],
+   "skills": [],
+   "legacy_only": true,
+   "split": false,
+   "note": "rms values, transformers, rectification"
+  },
+  {
+   "old": [
+    "11.3"
+   ],
+   "title": "Capacitance",
+   "hl_only": true,
+   "option": false,
+   "to": [],
+   "skills": [],
+   "legacy_only": true,
+   "split": false,
+   "note": "capacitors, dielectrics, charge and discharge"
+  },
+  {
+   "old": [
+    "12.1"
+   ],
+   "title": "Interaction of matter with radiation",
+   "hl_only": true,
+   "option": false,
+   "to": [
+    "E.2"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": "pair production and annihilation, wave function, uncertainty principle, tunnelling"
+  },
+  {
+   "old": [
+    "12.2"
+   ],
+   "title": "Nuclear physics",
+   "hl_only": true,
+   "option": false,
+   "to": [
+    "E.3",
+    "E.1"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": true,
+   "note": "split"
+  },
+  {
+   "old": [
+    "Opt A"
+   ],
+   "title": "Relativity",
+   "hl_only": false,
+   "option": true,
+   "to": [
+    "A.5"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": false,
+   "note": "relativistic momentum and energy, general relativity, black holes, lensing"
+  },
+  {
+   "old": [
+    "Opt B"
+   ],
+   "title": "Engineering physics",
+   "hl_only": false,
+   "option": true,
+   "to": [
+    "A.4",
+    "B.4",
+    "C.4"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": true,
+   "note": "rotation to A.4, thermodynamics to B.4, damping and resonance to C.4. Viscous drag and buoyancy are now in A.2. Fluid dynamics (Bernoulli, Reynolds) and Q factor are legacy-only"
+  },
+  {
+   "old": [
+    "Opt C"
+   ],
+   "title": "Imaging",
+   "hl_only": false,
+   "option": true,
+   "to": [],
+   "skills": [],
+   "legacy_only": true,
+   "split": false,
+   "note": "the whole option: lenses, aberrations, microscopes, telescopes, fibre optics, medical imaging"
+  },
+  {
+   "old": [
+    "Opt D"
+   ],
+   "title": "Astrophysics",
+   "hl_only": false,
+   "option": true,
+   "to": [
+    "E.5",
+    "B.1",
+    "E.1"
+   ],
+   "skills": [],
+   "legacy_only": false,
+   "split": true,
+   "note": "luminosity and brightness to B.1, spectra to E.1, stars to E.5. Cosmology (Big Bang, Hubble), neutron stars, black holes, galaxies are legacy-only"
+  }
+ ]
+}

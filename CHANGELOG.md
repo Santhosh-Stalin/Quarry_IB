@@ -1,0 +1,28 @@
+# Changelog
+
+## 1.1.0 (December 2026)
+
+### Added
+- "Add papers to Quarry": a browser page where you drop in PDFs with any file names. It identifies each paper from its cover and pairs it with its mark scheme.
+- System edition of the installer (about 120 MB), with no papers or question data.
+- Installer option to host Quarry from your PC for claude.ai, using Tailscale Funnel and a bearer token.
+- Download links for worksheets built on a hosted server.
+- Support for older Chemistry Paper 3 papers.
+- Project website.
+
+### Fixed
+- When a question part cannot be located in its mark scheme, the full mark scheme is shown in place of a trimmed one.
+
+### Known issues
+- The importer can label the time zone of some 2025 papers incorrectly (for example TZ2 for TZ3). This affects question IDs.
+- The importer page has had limited testing in the browser.
+- The installer is not code signed, so Windows may warn about an unknown publisher.
+
+## 1.0.0 (December 2026)
+
+First packaged release.
+
+- Question and mark scheme splitting for IB Physics, Chemistry and Mathematics: analysis and approaches
+- Per-part topic and skill tagging, including old-to-new syllabus conversion
+- MCP server with search, worksheet building and progress tracking
+- Windows installer with setup for Claude Desktop and ChatGPT

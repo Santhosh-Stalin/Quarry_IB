@@ -1,0 +1,565 @@
+{
+  "from": "old (2016) Chemistry syllabus, exams up to Nov 2024",
+  "to": "2025 Chemistry syllabus",
+  "status": "DRAFT. Every target code was checked to exist in the 2025 guide, and the 2025 guide was read in full for what it contains. The old topic list and rows marked unsure were written from memory and have NOT been checked against the 2016 guide. Where unsure, tag by the content of the question against taxonomy/chemistry-2025.md, not by the old topic.",
+  "rows": [
+    {
+      "old": [
+        "1.1",
+        "1.2"
+      ],
+      "title": "Mole concept",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "S1.4"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "1.3"
+      ],
+      "title": "Reacting masses and volumes",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "S1.4",
+        "R2.1",
+        "S1.5"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": true,
+      "note": "split: limiting reagent/yield to R2.1, gases to S1.5",
+      "unsure": false
+    },
+    {
+      "old": [
+        "2.1"
+      ],
+      "title": "The nuclear atom",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "S1.2"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "2.2"
+      ],
+      "title": "Electron configuration",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "S1.3"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "3.1",
+        "3.2"
+      ],
+      "title": "Periodic table, periodic trends",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "S3.1"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "4.1"
+      ],
+      "title": "Ionic bonding",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "S2.1"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "4.2",
+        "4.3"
+      ],
+      "title": "Covalent bonding and structures",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "S2.2"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "4.4"
+      ],
+      "title": "Intermolecular forces",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "S2.2"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "4.5"
+      ],
+      "title": "Metallic bonding",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "S2.3"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "5.1"
+      ],
+      "title": "Measuring energy changes",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "R1.1"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "5.2",
+        "5.3"
+      ],
+      "title": "Hess's law, energy cycles",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "R1.2"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "5.4"
+      ],
+      "title": "Entropy and spontaneity (HL)",
+      "hl_only": true,
+      "option": false,
+      "to": [
+        "R1.4"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "6"
+      ],
+      "title": "Chemical kinetics",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "R2.2"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "7"
+      ],
+      "title": "Equilibrium",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "R2.3"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "8"
+      ],
+      "title": "Acids and bases",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "R3.1"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "9"
+      ],
+      "title": "Redox (incl. electrochemical cells)",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "R3.2"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "10.1"
+      ],
+      "title": "Organic fundamentals",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "S3.2"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "10.2"
+      ],
+      "title": "Functional group chemistry",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "S3.2",
+        "R3.3",
+        "R3.4"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": true,
+      "note": "split: radical substitution to R3.3; nucleophilic substitution and electrophilic addition to R3.4",
+      "unsure": false
+    },
+    {
+      "old": [
+        "11.1",
+        "11.2"
+      ],
+      "title": "Uncertainty, graphs",
+      "hl_only": false,
+      "option": false,
+      "to": [],
+      "skills": [
+        "T3",
+        "I2"
+      ],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "11.3"
+      ],
+      "title": "Spectroscopic identification",
+      "hl_only": false,
+      "option": false,
+      "to": [
+        "S3.2"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "12"
+      ],
+      "title": "Atomic structure (HL)",
+      "hl_only": true,
+      "option": false,
+      "to": [
+        "S1.2",
+        "S1.3"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "13"
+      ],
+      "title": "The transition metals (HL)",
+      "hl_only": true,
+      "option": false,
+      "to": [
+        "S3.1"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "d-block and complexes",
+      "unsure": true
+    },
+    {
+      "old": [
+        "14"
+      ],
+      "title": "Bonding (HL)",
+      "hl_only": true,
+      "option": false,
+      "to": [
+        "S2.2",
+        "S2.4"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": true,
+      "note": "split",
+      "unsure": false
+    },
+    {
+      "old": [
+        "15"
+      ],
+      "title": "Energetics (HL)",
+      "hl_only": true,
+      "option": false,
+      "to": [
+        "R1.2",
+        "R1.4"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": true,
+      "note": "split",
+      "unsure": false
+    },
+    {
+      "old": [
+        "16"
+      ],
+      "title": "Kinetics (HL)",
+      "hl_only": true,
+      "option": false,
+      "to": [
+        "R2.2"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "17"
+      ],
+      "title": "Equilibrium (HL)",
+      "hl_only": true,
+      "option": false,
+      "to": [
+        "R2.3"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "18"
+      ],
+      "title": "Acids and bases (HL)",
+      "hl_only": true,
+      "option": false,
+      "to": [
+        "R3.1"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "19"
+      ],
+      "title": "Redox (HL)",
+      "hl_only": true,
+      "option": false,
+      "to": [
+        "R3.2"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "20"
+      ],
+      "title": "Organic (HL)",
+      "hl_only": true,
+      "option": false,
+      "to": [
+        "R3.3",
+        "R3.4",
+        "S3.2"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": true,
+      "note": "split",
+      "unsure": false
+    },
+    {
+      "old": [
+        "21"
+      ],
+      "title": "Measurement and analysis (HL)",
+      "hl_only": true,
+      "option": false,
+      "to": [
+        "S3.2"
+      ],
+      "skills": [
+        "T3"
+      ],
+      "legacy_only": false,
+      "split": false,
+      "note": "",
+      "unsure": false
+    },
+    {
+      "old": [
+        "A"
+      ],
+      "title": "Materials",
+      "hl_only": false,
+      "option": true,
+      "to": [
+        "S2.4"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "partly legacy-only",
+      "unsure": true
+    },
+    {
+      "old": [
+        "B"
+      ],
+      "title": "Biochemistry",
+      "hl_only": false,
+      "option": true,
+      "to": [],
+      "skills": [],
+      "legacy_only": true,
+      "split": false,
+      "note": "",
+      "unsure": true
+    },
+    {
+      "old": [
+        "C"
+      ],
+      "title": "Energy",
+      "hl_only": false,
+      "option": true,
+      "to": [
+        "R1.3",
+        "R3.2"
+      ],
+      "skills": [],
+      "legacy_only": false,
+      "split": false,
+      "note": "fuels to R1.3, fuel cells to R3.2",
+      "unsure": false
+    },
+    {
+      "old": [
+        "D"
+      ],
+      "title": "Medicinal chemistry",
+      "hl_only": false,
+      "option": true,
+      "to": [],
+      "skills": [],
+      "legacy_only": true,
+      "split": false,
+      "note": "",
+      "unsure": true
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add papers to Quarry</title>
+<style>
+  :root { --paper: #f7f4ee; --ink: #1d1b17; --muted: #5d584e; --rule: #d6cfc0; --accent: #1f4e79; --warn: #8a3b12; --ok: #25613a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.75rem; margin: 0 0 .25rem; font-weight: 600; }
+  h2 { font-size: 1.1rem; margin: 2.25rem 0 .5rem; font-weight: 600; }
+  p { margin: .4rem 0; }
+  .muted { color: var(--muted); }
+  .rule { border: 0; border-top: 1px solid var(--rule); margin: 1.75rem 0; }
+  .drop { display: block; border: 1.5px dashed var(--muted); padding: 1.75rem 1rem; text-align: center; cursor: pointer; background: #fff9; }
+  .drop.over, .drop:focus-within { border-color: var(--accent); background: #fff; outline: 2px solid var(--accent); outline-offset: 2px; }
+  .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  button, .btn { font: inherit; font-family: system-ui, "Segoe UI", sans-serif; font-size: .95rem; padding: .55rem 1.1rem; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--ink); color: var(--paper); }
+  button:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .row { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .9rem; }
+  ul.papers { list-style: none; padding: 0; margin: .5rem 0; border-top: 1px solid var(--rule); }
+  ul.papers li { padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+  ul.papers small { display: block; color: var(--muted); font-size: .82rem; font-family: system-ui, sans-serif; }
+  .note { border-left: 3px solid var(--warn); padding: .1rem .75rem; margin: .5rem 0; }
+  .good { border-left-color: var(--ok); }
+  progress { width: 100%; height: .6rem; accent-color: var(--accent); }
+  pre { background: #fff; border: 1px solid var(--rule); padding: .75rem; max-height: 11rem; overflow: auto; font-size: .8rem; white-space: pre-wrap; }
+  [hidden] { display: none !important; }
+  @media (max-width: 30rem) { main { padding-top: 1.5rem; } button { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Add papers to Quarry</h1>
+  <p class="muted">Put in the IB past papers you have. Quarry works out which paper each file is, so the file names do not matter.</p>
+
+  <h2>1. Choose your files</h2>
+  <label class="drop" id="drop">
+    <input type="file" id="pick" accept="application/pdf,.pdf" multiple>
+    <strong>Drop PDFs here, or click to choose them</strong><br>
+    <span class="muted">Add each question paper and its mark scheme.</span>
+  </label>
+  <div class="row">
+    <label class="btn" tabindex="0" id="folderLabel">Choose a whole folder<input type="file" id="pickFolder" webkitdirectory multiple hidden></label>
+    <button id="clear" hidden>Start over</button>
+  </div>
+  <p id="upMsg" class="muted" hidden></p>
+  <progress id="upBar" hidden max="1" value="0"></progress>
+
+  <section id="found" hidden>
+    <h2>2. Check what Quarry found</h2>
+    <p id="foundMsg"></p>
+    <ul class="papers" id="readyList"></ul>
+    <div id="notes"></div>
+    <div class="row"><button class="primary" id="add">Add these to my question bank</button></div>
+  </section>
+
+  <section id="working" hidden>
+    <h2 id="workTitle">Working</h2>
+    <progress></progress>
+    <p class="muted">This can take a few minutes for each paper. You can leave this page open and do something else.</p>
+    <pre id="log"></pre>
+  </section>
+
+  <section id="done" hidden>
+    <h2>3. Done</h2>
+    <div id="doneBody"></div>
+  </section>
+
+  <section id="tagBox" hidden>
+    <hr class="rule">
+    <h2>Sort the new questions by topic</h2>
+    <p id="tagMsg"></p>
+    <div class="row"><button id="tag" hidden>Sort by topic now</button></div>
+  </section>
+</main>
+
+<script>
+const T = new URLSearchParams(location.search).get("t");
+const $ = id => document.getElementById(id);
+const api = (path, opt = {}) => fetch(path + (path.includes("?") ? "&" : "?") + "t=" + T, opt).then(r => r.json());
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let timer = null;
+
+async function upload(files) {
+  const pdfs = [...files].filter(f => f.name.toLowerCase().endsWith(".pdf"));
+  const skipped = files.length - pdfs.length;
+  if (!pdfs.length) { $("upMsg").hidden = false; $("upMsg").textContent = "None of those were PDF files."; return; }
+  $("done").hidden = true; $("clear").hidden = false;
+  $("upBar").hidden = false; $("upBar").max = pdfs.length; $("upBar").value = 0;
+  $("upMsg").hidden = false;
+  for (let i = 0; i < pdfs.length; i++) {
+    $("upMsg").textContent = "Copying " + (i + 1) + " of " + pdfs.length + ": " + pdfs[i].name;
+    try { await fetch("/upload?t=" + T + "&name=" + encodeURIComponent(pdfs[i].name), { method: "POST", body: pdfs[i] }); }
+    catch (e) { $("upMsg").textContent = "Could not copy " + pdfs[i].name + ". Is the Quarry window still open?"; return; }
+    $("upBar").value = i + 1;
+  }
+  $("upBar").hidden = true;
+  $("upMsg").textContent = "Reading the covers of " + pdfs.length + " files" + (skipped ? " (" + skipped + " that were not PDFs were ignored)" : "") + ".";
+  const r = await api("/scan", { method: "POST" });
+  show(r);
+}
+
+function show(r) {
+  $("found").hidden = false;
+  $("upMsg").hidden = true;
+  const n = r.ready.length;
+  $("foundMsg").textContent = n
+    ? n + (n === 1 ? " paper is ready to add, with its mark scheme." : " papers are ready to add, each with its mark scheme.")
+    : "Quarry could not match any question paper with a mark scheme.";
+  $("readyList").innerHTML = r.ready.map(p => "<li>" + esc(p.label) + "<small>" + esc(p.paper) + " and " + esc(p.markscheme) + "</small></li>").join("");
+  $("notes").innerHTML = r.notes.length
+    ? "<h2>Not used</h2>" + r.notes.map(x => '<div class="note"><strong>' + esc(x.file) + "</strong><br>" + esc(x.why) + "</div>").join("")
+    : "";
+  $("add").hidden = !n;
+}
+
+async function poll() {
+  const s = await api("/status");
+  const busy = !!s.busy;
+  $("working").hidden = !busy;
+  $("workTitle").textContent = s.busy === "tagging" ? "Sorting questions by topic" : "Adding your papers";
+  $("log").textContent = s.log.join("\n");
+  $("add").disabled = busy; $("tag").disabled = busy;
+  if (busy) { $("found").hidden = true; }
+  if (!busy && s.result) {
+    $("found").hidden = true;
+    showDone(s.result);
+  }
+  const waiting = s.untagged;
+  $("tagBox").hidden = !(s.result || waiting);
+  if (s.can_tag) {
+    $("tag").hidden = !waiting;
+    $("tagMsg").textContent = waiting
+      ? waiting + (waiting === 1 ? " paper has" : " papers have") + " not been sorted into syllabus topics. Quarry uses Claude on this PC to do it, which counts against your Claude plan. It can take a while, and you can stop and continue later."
+      : "Every paper in your bank is sorted by topic.";
+  } else if (waiting) {
+    $("tagMsg").textContent = waiting + " papers are not sorted by topic yet. Sorting needs Claude Code installed on this PC (claude.com/claude-code). Until then you can still search these papers by year, paper and keyword.";
+  }
+  clearTimeout(timer);
+  timer = setTimeout(poll, busy ? 1500 : 6000);
+}
+
+function showDone(res) {
+  $("done").hidden = false;
+  let h = "";
+  if (res.added.length) h += '<div class="note good"><strong>' + res.added.length + " paper" + (res.added.length === 1 ? "" : "s") + " added.</strong></div>"
+    + '<ul class="papers">' + res.added.map(a => "<li>" + esc(a.id) + "<small>" + a.questions + " questions, " + a.marks + " marks" + (a.check ? ". Some questions did not match their mark scheme and may be missing an answer." : "") + "</small></li>").join("") + "</ul>";
+  if (res.already.length) h += '<div class="note"><strong>' + res.already.length + " already in your bank</strong>, so they were left as they are.</div>";
+  if (res.failed.length) h += res.failed.map(f => '<div class="note"><strong>' + esc(f.id) + " could not be added.</strong><br>" + esc(f.why) + "</div>").join("");
+  if (!res.added.length && !res.already.length && !res.failed.length) h = "<p>Nothing was added.</p>";
+  h += '<p class="muted">New questions are available to Claude or ChatGPT right away. Restart your AI app if it was open.</p>';
+  $("doneBody").innerHTML = h;
+}
+
+$("pick").addEventListener("change", e => upload(e.target.files));
+$("pickFolder").addEventListener("change", e => upload(e.target.files));
+$("folderLabel").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("pickFolder").click(); } });
+const drop = $("drop");
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => upload(e.dataTransfer.files));
+$("add").addEventListener("click", async () => { $("add").disabled = true; const r = await api("/add", { method: "POST" }); if (r.error) alert(r.error); poll(); });
+$("tag").addEventListener("click", async () => { const r = await api("/tag", { method: "POST" }); if (r.error) alert(r.error); poll(); });
+$("clear").addEventListener("click", async () => { await api("/clear", { method: "POST" }); $("found").hidden = true; $("done").hidden = true; $("upMsg").hidden = true; $("clear").hidden = true; });
+poll();
+</script>
+</body>
+</html>

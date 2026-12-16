@@ -1,0 +1,36 @@
+# Secrets and machine-specific settings
+.env
+.env.*
+connector-info.txt
+.claude/settings.local.json
+.github/modernize/
+
+# IB copyrighted material, and anything made from it
+/Test papers/
+/data/
+/data_pending/
+/imports/
+/worksheets/
+*.pdf
+
+# Personal state
+/progress.json
+/logs/
+
+# Builds and installers (put these in GitHub Releases instead)
+/installer/build/
+/installer/output/
+/downloads/
+/website/downloads/
+*.exe
+
+# Caches and local tooling
+__pycache__/
+*.pyc
+/graphify-out/
+/.wrangler/
+/website/.wrangler/
+node_modules/
+
+# Stray files moved out during cleanup
+/_unused/

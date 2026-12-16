@@ -1,0 +1,32 @@
+[
+  {
+    "code": "T1",
+    "title": "Experimental techniques",
+    "group": "Tool"
+  },
+  {
+    "code": "T2",
+    "title": "Technology",
+    "group": "Tool"
+  },
+  {
+    "code": "T3",
+    "title": "Mathematics (calculations, uncertainties, graphs)",
+    "group": "Tool"
+  },
+  {
+    "code": "I1",
+    "title": "Exploring and designing",
+    "group": "Inquiry"
+  },
+  {
+    "code": "I2",
+    "title": "Collecting and processing data",
+    "group": "Inquiry"
+  },
+  {
+    "code": "I3",
+    "title": "Concluding and evaluating",
+    "group": "Inquiry"
+  }
+]
