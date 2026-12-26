@@ -9,4 +9,4 @@ command -v claude >/dev/null 2>&1 && claude mcp remove quarry --scope user >/dev
 rm -rf "$HOME/Applications/Add papers to Quarry.app" "$HOME/Applications/Quarry worksheets.app" "$HOME/Applications/Update Quarry.app"
 cd "$HOME" && rm -rf "$DEST"
 echo "Quarry was removed. Restart Claude Desktop."
-read -r -p "Press Return to close this window. " _
+read -r -p "Press Return to close this window. " _ || true

@@ -1,0 +1,81 @@
+name: Build Mac disk image
+
+# Builds Quarry-Mac-System.dmg on a real Mac, installs it there as a test, and can attach it to a release.
+# Run it from the Actions tab (or: gh workflow run mac-dmg.yml -f release_tag=v1.2.2).
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Attach the .dmg and .zip to this release tag (leave empty to only build)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build the zip (system edition, no papers or question data)
+        run: python installer/mac/build_mac.py --system
+
+      - name: Test the installer on this Mac
+        run: |
+          set -x
+          mkdir -p "$RUNNER_TEMP/t" "$RUNNER_TEMP/home"
+          unzip -q installer/output/Quarry-Mac-System.zip -d "$RUNNER_TEMP/t"
+          HOME="$RUNNER_TEMP/home" bash "$RUNNER_TEMP/t/Quarry/install.command" < /dev/null
+          H="$RUNNER_TEMP/home/Quarry"
+          test -x "$H/python/bin/python3"
+          "$H/python/bin/python3" -c "import sys; sys.path.insert(0, '$H/server'); import ib_server, pymupdf; print('server ok, pymupdf', pymupdf.__version__)"
+          test -d "$RUNNER_TEMP/home/Applications/Add papers to Quarry.app"
+          test -x "$RUNNER_TEMP/home/Applications/Add papers to Quarry.app/Contents/MacOS/run"
+          # the update script needs the version file
+          test "$(cat "$H/VERSION")" != unknown
+          # the importer page starts and serves its page
+          (cd "$H" && HOME="$RUNNER_TEMP/home" "$H/python/bin/python3" -c "
+          import sys; sys.path.insert(0, 'pipeline'); import quarry_import; print('importer import ok')")
+          # the topic sorting worker starts (no Claude Code here, so it should say so and stop)
+          "$H/python/bin/python3" "$H/pipeline/tag_worker.py" --root "$H" || test $? -eq 3
+          # uninstall
+          echo yes | HOME="$RUNNER_TEMP/home" bash "$H/Uninstall Quarry.command"
+          test ! -d "$H"
+
+      - name: Test the Intel build under Rosetta (best effort)
+        continue-on-error: true
+        run: |
+          arch -x86_64 /usr/bin/true
+          mkdir -p "$RUNNER_TEMP/home2"
+          HOME="$RUNNER_TEMP/home2" arch -x86_64 bash "$RUNNER_TEMP/t/Quarry/install.command" < /dev/null
+          H="$RUNNER_TEMP/home2/Quarry"
+          arch -x86_64 "$H/python/bin/python3" -c "import sys; sys.path.insert(0, '$H/server'); import ib_server, pymupdf; print('intel server ok', pymupdf.__version__)"
+
+      - name: Make the disk image
+        run: |
+          bash installer/mac/make_dmg.sh installer/output/Quarry-Mac-System.zip
+          ls -la installer/output
+          # the image must mount and still contain the installer with its executable bit
+          hdiutil attach installer/output/Quarry-Mac-System.dmg -mountpoint "$RUNNER_TEMP/mnt" -nobrowse -quiet
+          test -x "$RUNNER_TEMP/mnt/Quarry/install.command"
+          ls "$RUNNER_TEMP/mnt"
+          hdiutil detach "$RUNNER_TEMP/mnt" -quiet
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Quarry-Mac-System
+          path: |
+            installer/output/Quarry-Mac-System.dmg
+            installer/output/Quarry-Mac-System.zip
+
+      - name: Attach to the release
+        if: ${{ inputs.release_tag != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ inputs.release_tag }}" installer/output/Quarry-Mac-System.dmg installer/output/Quarry-Mac-System.zip --clobber

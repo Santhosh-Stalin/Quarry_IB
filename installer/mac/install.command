@@ -106,4 +106,4 @@ echo "Worksheets are saved as PDFs in $DEST/worksheets (also the 'Quarry workshe
 echo "Then ask Claude: \"list the Physics topics in Quarry\" to check it is connected."
 open "$DEST" 2>/dev/null
 echo
-read -r -p "Press Return to close this window. " _
+read -r -p "Press Return to close this window. " _ || true
