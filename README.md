@@ -46,7 +46,45 @@ No scrolling through twelve PDFs looking for one question. No second tab for the
 
 **It runs on your computer.** Your papers, your question bank and your progress stay on your PC. When you ask a question, your AI app sees the questions Quarry hands it.
 
-## Up and running in four steps
+
+## Install in two minutes
+
+<table>
+<tr><th>Windows 10 or 11</th><th>Mac (macOS 11 or newer)</th></tr>
+<tr valign="top"><td>
+
+1. Download [`QuarrySetup-System.exe`](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest/download/QuarrySetup-System.exe) and run it. Python is included.
+2. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**.
+3. Tick **Claude Desktop** on the "Your AI app" page and finish.
+4. Fully quit Claude (including the tray icon) and open it again.
+
+</td><td>
+
+1. Install [Python 3.10 or newer](https://www.python.org/downloads/macos/) if you don't have it.
+2. Download [`Quarry-Mac-System.zip`](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest/download/Quarry-Mac-System.zip), unzip it, and double-click `install.command`.
+3. If macOS blocks it: in Terminal run `xattr -dr com.apple.quarantine ~/Downloads/Quarry`, then `bash ~/Downloads/Quarry/install.command`. (Or right-click the file, choose **Open**.)
+4. Fully quit Claude (Cmd+Q) and open it again.
+
+</td></tr>
+</table>
+
+Then ask Claude: **"list the Physics topics in Quarry"**. If it answers, you're connected. Worksheets are saved as PDFs in `worksheets` inside the install folder on Windows (`%LOCALAPPDATA%\Programs\Quarry` by default) or `~/Quarry/worksheets` (Mac).
+
+**What should work out of the box**
+
+| | Windows | Mac |
+|---|---|---|
+| Install without a terminal or Python | Yes | Needs Python 3.10+ already installed |
+| Claude Desktop, set up automatically | Yes | Yes |
+| Claude Code, set up automatically | Manual | Yes, if `claude` is installed |
+| ChatGPT | Manual steps shown by the installer | Not set up yet |
+| Add your own papers | Yes, from the Start menu | Yes, open "Add papers to Quarry" in `~/Quarry` |
+| Sort papers by topic | Yes, needs Claude Code | Not yet |
+| Worksheets with mark schemes | Yes | Yes |
+
+Neither installer is code signed yet, so both systems warn the first time. The Mac installer has had limited testing: if something breaks, email [Quarry_support@proton.me](mailto:Quarry_support@proton.me).
+
+## The full path, step by step
 
 1. **Install.** Download [`QuarrySetup-System.exe`](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest) and run it. Python is included.
 
@@ -55,16 +93,6 @@ No scrolling through twelve PDFs looking for one question. No second tab for the
 2. **Drop in your papers.** Open **Add papers to Quarry** from the Start menu. File names don't matter: it reads each cover and pairs every paper with its mark scheme.
 3. **Sort by topic.** One button. This step uses [Claude Code](https://claude.com/claude-code) and counts against your Claude plan.
 4. **Ask.** Open Claude or ChatGPT and ask for a worksheet.
-
-### On a Mac
-
-Quarry now runs on macOS too, with everything local to your Mac.
-
-1. Install [Python 3.10 or newer](https://www.python.org/downloads/macos/) if you don't have it.
-2. Download [`Quarry-Mac-System.zip`](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest/download/Quarry-Mac-System.zip), unzip it, and double-click `install.command`. macOS blocks unsigned downloads the first time: right-click the file, choose **Open**, then **Open** again.
-3. Fully quit Claude (Cmd+Q), open it again, and ask it to list the Physics topics.
-
-Adding papers works on Mac. Sorting new papers by topic is Windows-only for now.
 
 ## Bring your own papers
 
