@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 (December 2026)
+
+### Added
+- **Quarry now runs on Mac.** Download `Quarry-Mac-System.zip`, double-click `install.command`, and Quarry is set up locally and added to Claude Desktop and Claude Code. It includes an uninstaller and the "Add papers to Quarry" page.
+- A script to build the Mac packages from any computer: `installer/mac/build_mac.py`.
+
+### Known issues
+- On Mac, sorting newly added papers by topic is not available yet (the sorting tool is Windows-only). Added papers can still be searched by year, paper and keyword.
+- The Mac installer is not signed, so macOS blocks it the first time. Right-click it and choose Open, or see `README-Mac.txt`.
+- The Mac installer needs Python 3.10 or newer already installed (python.org/downloads/macos).
+- The Mac installer has had limited testing.
+
 ## 1.1.1 (December 2026)
 
 ### Fixed

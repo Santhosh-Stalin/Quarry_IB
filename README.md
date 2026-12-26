@@ -9,7 +9,7 @@
 Quarry turns the IB past papers you already own into a question bank sorted by syllabus topic.<br>
 Ask Claude or ChatGPT for a topic and get a printable worksheet, with the mark scheme attached.
 
-[**Download for Windows**](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest) &nbsp;·&nbsp; [Website](https://quarry-ib.privaccc12.workers.dev/) &nbsp;·&nbsp; [Changelog](CHANGELOG.md) &nbsp;·&nbsp; [Email support](mailto:Quarry_support@proton.me)
+[**Download for Windows**](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest) &nbsp;·&nbsp; [**Download for Mac**](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest/download/Quarry-Mac-System.zip) &nbsp;·&nbsp; [Website](https://quarry-ib.privaccc12.workers.dev/) &nbsp;·&nbsp; [Changelog](CHANGELOG.md) &nbsp;·&nbsp; [Email support](mailto:Quarry_support@proton.me)
 
 Physics &nbsp;·&nbsp; Chemistry &nbsp;·&nbsp; Mathematics: analysis and approaches &nbsp;·&nbsp; HL and SL
 
@@ -56,6 +56,16 @@ No scrolling through twelve PDFs looking for one question. No second tab for the
 3. **Sort by topic.** One button. This step uses [Claude Code](https://claude.com/claude-code) and counts against your Claude plan.
 4. **Ask.** Open Claude or ChatGPT and ask for a worksheet.
 
+### On a Mac
+
+Quarry now runs on macOS too, with everything local to your Mac.
+
+1. Install [Python 3.10 or newer](https://www.python.org/downloads/macos/) if you don't have it.
+2. Download [`Quarry-Mac-System.zip`](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest/download/Quarry-Mac-System.zip), unzip it, and double-click `install.command`. macOS blocks unsigned downloads the first time: right-click the file, choose **Open**, then **Open** again.
+3. Fully quit Claude (Cmd+Q), open it again, and ask it to list the Physics topics.
+
+Adding papers works on Mac. Sorting new papers by topic is Windows-only for now.
+
 ## Bring your own papers
 
 Quarry ships empty. It includes **no IB papers, mark schemes or subject guides**: you add copies you already have, for your own study. Quarry is not affiliated with or endorsed by the International Baccalaureate Organization.
@@ -64,6 +74,7 @@ Quarry ships empty. It includes **no IB papers, mark schemes or subject guides**
 
 - [x] Physics, Chemistry and Maths AA
 - [x] Worksheets, progress tracking and old-to-new syllabus conversion
+- [x] Mac support
 - [ ] More subjects
 - [ ] Fixes and security tools
 - [ ] **Quarry Explainer:** shows exactly where you lost each mark and why, linked to topic notes and formula derivations. No made-up grade predictions.
@@ -104,7 +115,7 @@ powershell -ExecutionPolicy Bypass -File installer\build.ps1 -NoData
 | `pipeline/` | Paper identification, splitting, mark scheme matching, tagging |
 | `server/` | The MCP server and worksheet builder |
 | `taxonomy/` | Syllabus topics and the old-to-new topic mapping |
-| `installer/` | Windows installer and hosting setup |
+| `installer/` | Windows installer, hosting setup, and the Mac installer in `installer/mac/` |
 | `website/` | The project website (static HTML) |
 
 </details>
