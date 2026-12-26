@@ -7,7 +7,7 @@
 **Stop redoing what you already know. Practise exactly what you don't.**
 
 Quarry turns the IB past papers you already own into a question bank sorted by syllabus topic.<br>
-Ask Claude or ChatGPT for a topic and get a printable worksheet, with the mark scheme attached.
+Ask Claude for a topic and get a printable worksheet, with the mark scheme attached.
 
 [**Download for Windows**](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest) &nbsp;·&nbsp; [**Download for Mac**](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest/download/Quarry-Mac-System.zip) &nbsp;·&nbsp; [Website](https://quarry-ib.privaccc12.workers.dev/) &nbsp;·&nbsp; [Changelog](CHANGELOG.md) &nbsp;·&nbsp; [Email support](mailto:Quarry_support@proton.me)
 
@@ -77,9 +77,8 @@ Then ask Claude: **"list the Physics topics in Quarry"**. If it answers, you're 
 | Install without a terminal or Python | Yes | Needs Python 3.10+ already installed |
 | Claude Desktop, set up automatically | Yes | Yes |
 | Claude Code, set up automatically | Manual | Yes, if `claude` is installed |
-| ChatGPT | Manual steps shown by the installer | Not set up yet |
 | Add your own papers | Yes, from the Start menu | Yes, open "Add papers to Quarry" in `~/Quarry` |
-| Sort papers by topic | Yes, needs Claude Code | Not yet |
+| Sort papers by topic | Yes, needs Claude Code | Yes, needs Claude Code |
 | Worksheets with mark schemes | Yes | Yes |
 
 Neither installer is code signed yet, so both systems warn the first time. The Mac installer has had limited testing: if something breaks, email [Quarry_support@proton.me](mailto:Quarry_support@proton.me).
@@ -92,7 +91,7 @@ Neither installer is code signed yet, so both systems warn the first time. The M
 
 2. **Drop in your papers.** Open **Add papers to Quarry** from the Start menu. File names don't matter: it reads each cover and pairs every paper with its mark scheme.
 3. **Sort by topic.** One button. This step uses [Claude Code](https://claude.com/claude-code) and counts against your Claude plan.
-4. **Ask.** Open Claude or ChatGPT and ask for a worksheet.
+4. **Ask.** Open Claude and ask for a worksheet.
 
 ## Bring your own papers
 

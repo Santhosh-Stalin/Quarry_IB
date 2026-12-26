@@ -80,8 +80,7 @@ def untagged():
 
 
 def claude_found():
-    # the sorting worker is a PowerShell script, so sorting by topic is Windows-only for now
-    return sys.platform == "win32" and shutil.which("claude") is not None
+    return shutil.which("claude") is not None
 
 
 class State:
@@ -113,9 +112,9 @@ def run_add():
 
 def run_tag():
     try:
-        script = HERE / "tag_worker.ps1"
+        cmd = [sys.executable, "-I", "-X", "utf8", str(HERE / "tag_worker.py"), "--id", "1", "--model", "sonnet"]
         ST.tag_proc = subprocess.Popen(
-            ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script), "-Id", "1", "-Model", "sonnet"],
+            cmd,
             cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
         for line in ST.tag_proc.stdout:
             ST.log(line.rstrip())
@@ -131,7 +130,7 @@ def inbox_files():
 def status():
     pdfs = inbox_files()
     return {"busy": ST.busy, "inbox": len(pdfs), "log": ST.lines[-12:], "result": ST.result,
-            "untagged": len(untagged()), "can_tag": claude_found(), "tag_windows_only": sys.platform != "win32"}
+            "untagged": len(untagged()), "can_tag": claude_found()}
 
 
 class Handler(BaseHTTPRequestHandler):

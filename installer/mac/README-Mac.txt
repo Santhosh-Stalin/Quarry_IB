@@ -14,4 +14,4 @@ Worksheets are saved as PDFs in ~/Quarry/worksheets.
 Needs: macOS 11 or newer, Python 3.10 or newer (python.org/downloads/macos), and internet once during install.
 To remove it: open "Uninstall Quarry.command" in ~/Quarry.
 
-Not on Mac yet: sorting newly added papers by topic (it needs the Windows tool). You can still search them by year, paper and keyword.
+Sorting newly added papers by topic needs Claude Code (claude.com/claude-code). Without it you can still search them by year, paper and keyword.

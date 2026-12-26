@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.1 (December 2026)
+
+### Added
+- Sorting papers by topic now works on Mac. The sorting tool is a new cross-platform script, `pipeline/tag_worker.py`, and the "Add papers to Quarry" page uses it on Windows too. The old PowerShell worker is still included.
+
+### Changed
+- The Mac known issue about topic sorting no longer applies.
+
 ## 1.2.0 (December 2026)
 
 ### Added
@@ -7,7 +15,6 @@
 - A script to build the Mac packages from any computer: `installer/mac/build_mac.py`.
 
 ### Known issues
-- On Mac, sorting newly added papers by topic is not available yet (the sorting tool is Windows-only). Added papers can still be searched by year, paper and keyword.
 - The Mac installer is not signed, so macOS blocks it the first time. Right-click it and choose Open, or see `README-Mac.txt`.
 - The Mac installer needs Python 3.10 or newer already installed (python.org/downloads/macos).
 - The Mac installer has had limited testing.

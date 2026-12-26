@@ -5,7 +5,7 @@
 [Setup]
 AppId={{6B0C1C6E-4F0B-4B1E-9C77-5A1E5C0A51B1}
 AppName=IB Question Quarry
-AppVersion=1.2.0
+AppVersion=1.2.1
 AppPublisher=Quarry
 DefaultDirName={autopf}\Quarry
 DisableProgramGroupPage=yes
