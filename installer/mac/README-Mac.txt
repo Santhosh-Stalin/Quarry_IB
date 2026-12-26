@@ -1,7 +1,7 @@
 IB Question Quarry for Mac
 ==========================
 
-1. Unzip the download.
+1. Unzip the download (or, with the .dmg, open it and use the Quarry folder inside).
 2. Open the unzipped folder and double-click  install.command
    If macOS says it cannot be opened: right-click install.command, choose Open, then Open again.
    (Or in Terminal:  xattr -dr com.apple.quarantine <the unzipped folder>)

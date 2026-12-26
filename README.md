@@ -60,7 +60,7 @@ No scrolling through twelve PDFs looking for one question. No second tab for the
 
 </td><td>
 
-1. Download [`Quarry-Mac-System.zip`](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest/download/Quarry-Mac-System.zip), unzip it, and double-click `install.command`. Python is included.
+1. Download [`Quarry-Mac-System.zip`](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest/download/Quarry-Mac-System.zip), unzip it, and double-click `install.command`. Python is included. (Prefer a disk image? Use [`Quarry-Mac-System.dmg`](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest/download/Quarry-Mac-System.dmg) and open `install.command` from inside it.)
 2. If macOS blocks it: in Terminal run `xattr -dr com.apple.quarantine ~/Downloads/Quarry`, then `bash ~/Downloads/Quarry/install.command`. (Or right-click the file, choose **Open**.)
 3. Fully quit Claude (Cmd+Q) and open it again.
 4. Later, open **Update Quarry** from Launchpad to get new versions.
