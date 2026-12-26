@@ -26,18 +26,61 @@ def files_under(folder, prefix):
         yield p, f"{prefix}/{p.relative_to(folder).as_posix()}"
 
 
+PBS = "20261215"
+PBS_PY = "3.11.18"
+CACHE = HERE / "cache"
+ARCH = {"arm64": ("aarch64", ["macosx_11_0_arm64", "macosx_10_9_universal2"]),
+        "x86_64": ("x86_64", ["macosx_10_9_x86_64", "macosx_10_13_x86_64", "macosx_11_0_x86_64",
+                              "macosx_10_9_universal2", "macosx_11_0_universal2"])}
+
+
+def ensure_runtime():
+    """Download (once) a standalone Python and the packages for each Mac chip, so the installer needs no internet."""
+    import subprocess
+    import urllib.request
+    CACHE.mkdir(exist_ok=True)
+    for arch, (pbs, plats) in ARCH.items():
+        tar = CACHE / f"python-{arch}.tar.gz"
+        if not tar.exists():
+            url = (f"https://github.com/astral-sh/python-build-standalone/releases/download/{PBS}/"
+                   f"cpython-{PBS_PY}+{PBS}-{pbs}-apple-darwin-install_only.tar.gz")
+            print("downloading", url)
+            urllib.request.urlretrieve(url, tar)
+        wheels = CACHE / f"wheels-{arch}"
+        if not wheels.exists() or not any(wheels.iterdir()):
+            wheels.mkdir(exist_ok=True)
+            cmd = [sys.executable, "-m", "pip", "download", "-r", str(ROOT / "requirements-mac.txt"), "-d", str(wheels),
+                   "--only-binary=:all:", "--implementation", "cp", "--python-version", "3.11",
+                   "--abi", "cp311", "--abi", "abi3", "--abi", "none"]
+            for pl in plats:
+                cmd += ["--platform", pl]
+            subprocess.run(cmd, check=True)
+
+
+def version():
+    for line in (ROOT / "installer" / "quarry.iss").read_text(encoding="utf-8").splitlines():
+        if line.startswith("AppVersion="):
+            return line.split("=", 1)[1].strip()
+    return "unknown"
+
+
 def build(full):
+    ensure_runtime()
     name = "Quarry-Mac-Full" if full else "Quarry-Mac-System"
     top = "Quarry"
     items = []
     for d in ("server", "taxonomy", "pipeline"):
         items += list(files_under(ROOT / d, f"{top}/{d}"))
     items += list(files_under(ROOT / ".claude" / "commands", f"{top}/.claude/commands"))
-    for f in ("requirements.txt", "LICENSE"):
+    for f in ("requirements-mac.txt", "LICENSE"):
         items.append((ROOT / f, f"{top}/{f}"))
     items.append((ROOT / "installer" / "register_claude.py", f"{top}/register_claude.py"))
     for p in sorted(HERE.glob("*.command")):
         items.append((p, f"{top}/{p.name}"))
+    for arch in ARCH:
+        items.append((CACHE / f"python-{arch}.tar.gz", f"{top}/runtime/python-{arch}.tar.gz"))
+        for w in sorted((CACHE / f"wheels-{arch}").iterdir()):
+            items.append((w, f"{top}/runtime/wheels-{arch}/{w.name}"))
     items.append((HERE / "README-Mac.txt", f"{top}/README-Mac.txt"))
     if full:
         items += list(files_under(ROOT / "data", f"{top}/data"))
@@ -48,6 +91,9 @@ def build(full):
     if target.exists():
         target.unlink()
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        vi = zipfile.ZipInfo(f"{top}/VERSION")
+        vi.external_attr = (0o100000 | 0o644) << 16
+        z.writestr(vi, version())
         for src, arc in items:
             info = zipfile.ZipInfo.from_file(src, arc)
             mode = 0o755 if src.suffix in EXEC else 0o644

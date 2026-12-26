@@ -19,6 +19,7 @@ connector-info.txt
 
 # Builds and installers (put these in GitHub Releases instead)
 /installer/build/
+/installer/mac/cache/
 /installer/output/
 /downloads/
 /website/downloads/

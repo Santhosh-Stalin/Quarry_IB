@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.2 (December 2026)
+
+### Added
+- Mac: the installer now includes its own Python and packages, so there is nothing to install first and no internet is needed. It supports Apple Silicon and Intel.
+- Mac: "Add papers to Quarry", "Quarry worksheets" and "Update Quarry" apps in ~/Applications, and an update script that installs the newest release.
+
+### Changed
+- Windows installer: ChatGPT is no longer offered in the setup wizard. Quarry is set up for Claude.
+- Mac uses PyMuPDF 1.28.2 and a smaller set of packages.
+
 ## 1.2.1 (December 2026)
 
 ### Added

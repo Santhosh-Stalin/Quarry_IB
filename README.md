@@ -55,15 +55,15 @@ No scrolling through twelve PDFs looking for one question. No second tab for the
 
 1. Download [`QuarrySetup-System.exe`](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest/download/QuarrySetup-System.exe) and run it. Python is included.
 2. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**.
-3. Tick **Claude Desktop** on the "Your AI app" page and finish.
+3. Leave **Claude Desktop** ticked on the "Connect to Claude" page and finish.
 4. Fully quit Claude (including the tray icon) and open it again.
 
 </td><td>
 
-1. Install [Python 3.10 or newer](https://www.python.org/downloads/macos/) if you don't have it.
-2. Download [`Quarry-Mac-System.zip`](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest/download/Quarry-Mac-System.zip), unzip it, and double-click `install.command`.
-3. If macOS blocks it: in Terminal run `xattr -dr com.apple.quarantine ~/Downloads/Quarry`, then `bash ~/Downloads/Quarry/install.command`. (Or right-click the file, choose **Open**.)
-4. Fully quit Claude (Cmd+Q) and open it again.
+1. Download [`Quarry-Mac-System.zip`](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest/download/Quarry-Mac-System.zip), unzip it, and double-click `install.command`. Python is included.
+2. If macOS blocks it: in Terminal run `xattr -dr com.apple.quarantine ~/Downloads/Quarry`, then `bash ~/Downloads/Quarry/install.command`. (Or right-click the file, choose **Open**.)
+3. Fully quit Claude (Cmd+Q) and open it again.
+4. Later, open **Update Quarry** from Launchpad to get new versions.
 
 </td></tr>
 </table>
@@ -74,10 +74,10 @@ Then ask Claude: **"list the Physics topics in Quarry"**. If it answers, you're 
 
 | | Windows | Mac |
 |---|---|---|
-| Install without a terminal or Python | Yes | Needs Python 3.10+ already installed |
+| Nothing else to install (Python included) | Yes | Yes |
 | Claude Desktop, set up automatically | Yes | Yes |
 | Claude Code, set up automatically | Manual | Yes, if `claude` is installed |
-| Add your own papers | Yes, from the Start menu | Yes, open "Add papers to Quarry" in `~/Quarry` |
+| Add your own papers | Yes, from the Start menu | Yes, "Add papers to Quarry" in Launchpad |
 | Sort papers by topic | Yes, needs Claude Code | Yes, needs Claude Code |
 | Worksheets with mark schemes | Yes | Yes |
 

@@ -5,7 +5,7 @@
 [Setup]
 AppId={{6B0C1C6E-4F0B-4B1E-9C77-5A1E5C0A51B1}
 AppName=IB Question Quarry
-AppVersion=1.2.1
+AppVersion=1.2.2
 AppPublisher=Quarry
 DefaultDirName={autopf}\Quarry
 DisableProgramGroupPage=yes
@@ -63,7 +63,6 @@ Name: "{autoprograms}\Uninstall Quarry"; Filename: "{uninstallexe}"
 Filename: "notepad.exe"; Parameters: """{app}\connector-info.txt"""; Description: "Show the connector address and token"; Flags: postinstall nowait skipifsilent; Check: HostWorked
 
 [UninstallDelete]
-Type: files; Name: "{app}\ChatGPT-setup.txt"
 Type: files; Name: "{app}\progress.json"
 Type: files; Name: "{app}\.env"
 Type: files; Name: "{app}\connector-info.txt"
@@ -75,77 +74,31 @@ Type: filesandordirs; Name: "{app}\python"
 [Code]
 var
   AppPage: TInputOptionWizardPage;
-  ChatGPTPage: TWizardPage;
-  ChatGPTMemo: TNewMemo;
   ClaudeResult: Integer;
   ClaudeTried: Boolean;
   HostResult: Integer;
   HostTried: Boolean;
   HostPreset: Boolean;
 
-function ChatGPTSteps(): String;
-var
-  A: String;
-begin
-  A := WizardDirValue;
-  Result :=
-    'Connect Quarry to ChatGPT' + #13#10 +
-    '' + #13#10 +
-    '1. In ChatGPT, open the screen called "Connect to a custom MCP" (it is under the app''s' + #13#10 +
-    '   connectors / developer settings; the menu names change between versions).' + #13#10 +
-    '2. Choose the type STDIO and fill in the fields exactly like this:' + #13#10 +
-    '' + #13#10 +
-    '   Name:                          quarry' + #13#10 +
-    '   Type:                          STDIO' + #13#10 +
-    '   Command to launch:             ' + A + '\python\python.exe' + #13#10 +
-    '   Arguments (one entry):         ' + A + '\server\ib_server.py' + #13#10 +
-    '   Environment variables:         leave empty' + #13#10 +
-    '   Environment passthrough:       leave empty' + #13#10 +
-    '   Working directory:             ' + A + #13#10 +
-    '' + #13#10 +
-    '3. Save, then ask: "list the Physics topics" to check it is connected.' + #13#10 +
-    '' + #13#10 +
-    'Worksheets are saved as PDFs in:  ' + A + '\worksheets' + #13#10 +
-    '(These steps are also saved in ' + A + '\ChatGPT-setup.txt)';
-end;
-
 procedure InitializeWizard();
 begin
-  AppPage := CreateInputOptionPage(wpSelectDir, 'Your AI app',
-    'Which app will you use Quarry with?',
-    'Tick every one you use. You can tick both.', False, False);
+  AppPage := CreateInputOptionPage(wpSelectDir, 'Connect to Claude',
+    'How will you use Quarry with Claude?',
+    'Claude Desktop is set up for you. Hosting is optional.', False, False);
   AppPage.Add('Claude Desktop (set up automatically)');
-  AppPage.Add('ChatGPT (I will show you the steps to enter)');
   AppPage.Add('Host the server on this PC for claude.ai (needs Tailscale; sets up Funnel and starts at login)');
   AppPage.Values[0] := True;
   if WizardSilent then
   begin
-    { silent installs (testing): /claude=0 and /chatgpt=1 choose the apps }
+    { silent installs (testing): /claude=0 and /host=1 choose the options }
     AppPage.Values[0] := ExpandConstant('{param:claude|1}') <> '0';
-    AppPage.Values[1] := ExpandConstant('{param:chatgpt|0}') = '1';
-    AppPage.Values[2] := ExpandConstant('{param:host|0}') = '1';
+    AppPage.Values[1] := ExpandConstant('{param:host|0}') = '1';
   end;
-
-  ChatGPTPage := CreateCustomPage(wpInstalling, 'Connect ChatGPT',
-    'ChatGPT has to be set up by hand. Enter these values in its custom MCP screen.');
-  ChatGPTMemo := TNewMemo.Create(ChatGPTPage);
-  ChatGPTMemo.Parent := ChatGPTPage.Surface;
-  ChatGPTMemo.Align := alClient;
-  ChatGPTMemo.ReadOnly := True;
-  ChatGPTMemo.ScrollBars := ssVertical;
-  ChatGPTMemo.WordWrap := False;
 end;
 
 function HostWorked(): Boolean;
 begin
   Result := HostTried and (HostResult = 0);
-end;
-
-function ShouldSkipPage(PageID: Integer): Boolean;
-begin
-  Result := False;
-  if PageID = ChatGPTPage.ID then
-    Result := not AppPage.Values[1];
 end;
 
 procedure CurPageChanged(CurPageID: Integer);
@@ -155,10 +108,8 @@ begin
     HostPreset := True;
     { an update of a PC that already hosts Quarry: keep hosting on, so the server is running again when this finishes }
     if FileExists(WizardDirValue + '\.env') then
-      AppPage.Values[2] := True;
+      AppPage.Values[1] := True;
   end;
-  if CurPageID = ChatGPTPage.ID then
-    ChatGPTMemo.Text := ChatGPTSteps();
   if CurPageID = wpFinished then
   begin
     if HostTried then
@@ -217,8 +168,6 @@ begin
   if CurStep = ssPostInstall then
   begin
     if AppPage.Values[1] then
-      SaveStringToFile(ExpandConstant('{app}\ChatGPT-setup.txt'), ChatGPTSteps(), False);
-    if AppPage.Values[2] then
     begin
       HostTried := True;
       if not Exec('powershell.exe', '-NoProfile -ExecutionPolicy Bypass -File "' + ExpandConstant('{app}\installer\host_setup.ps1') +
