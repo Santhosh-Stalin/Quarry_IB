@@ -19,6 +19,9 @@ NAME = "quarry"
 
 
 def candidates():
+    if sys.platform == "darwin":
+        return [os.path.join(os.path.expanduser("~"), "Library", "Application Support", "Claude",
+                             "claude_desktop_config.json")]
     local = os.environ.get("LOCALAPPDATA", "")
     roaming = os.environ.get("APPDATA", "")
     found = []

@@ -140,7 +140,7 @@ async function poll() {
       ? waiting + (waiting === 1 ? " paper has" : " papers have") + " not been sorted into syllabus topics. Quarry uses Claude on this PC to do it, which counts against your Claude plan. It can take a while, and you can stop and continue later."
       : "Every paper in your bank is sorted by topic.";
   } else if (waiting) {
-    $("tagMsg").textContent = waiting + " papers are not sorted by topic yet. Sorting needs Claude Code installed on this PC (claude.com/claude-code). Until then you can still search these papers by year, paper and keyword.";
+    $("tagMsg").textContent = waiting + (s.tag_windows_only ? " papers are not sorted by topic yet. Sorting by topic is Windows-only for now. Until it comes to Mac you can still search these papers by year, paper and keyword." : " papers are not sorted by topic yet. Sorting needs Claude Code installed on this PC (claude.com/claude-code). Until then you can still search these papers by year, paper and keyword.");
   }
   clearTimeout(timer);
   timer = setTimeout(poll, busy ? 1500 : 6000);

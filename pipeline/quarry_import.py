@@ -80,7 +80,8 @@ def untagged():
 
 
 def claude_found():
-    return shutil.which("claude") is not None
+    # the sorting worker is a PowerShell script, so sorting by topic is Windows-only for now
+    return sys.platform == "win32" and shutil.which("claude") is not None
 
 
 class State:
@@ -130,7 +131,7 @@ def inbox_files():
 def status():
     pdfs = inbox_files()
     return {"busy": ST.busy, "inbox": len(pdfs), "log": ST.lines[-12:], "result": ST.result,
-            "untagged": len(untagged()), "can_tag": claude_found()}
+            "untagged": len(untagged()), "can_tag": claude_found(), "tag_windows_only": sys.platform != "win32"}
 
 
 class Handler(BaseHTTPRequestHandler):
