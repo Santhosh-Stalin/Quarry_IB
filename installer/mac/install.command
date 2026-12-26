@@ -31,7 +31,7 @@ done
 for d in data "Test papers"; do
   [ -d "$SRC/$d" ] && { say "Copying $d (this can take a few minutes)..."; rsync -a --exclude '__pycache__' "$SRC/$d/" "$DEST/$d/"; }
 done
-for f in requirements-mac.txt LICENSE VERSION "Physics, 2025.pdf"; do
+for f in requirements-installer.txt LICENSE VERSION "Physics, 2025.pdf"; do
   [ -f "$SRC/$f" ] && cp "$SRC/$f" "$DEST/$f"
 done
 mkdir -p "$DEST/worksheets" "$DEST/logs" "$DEST/data" "$DEST/data_pending" "$DEST/imports" "$DEST/installer"
@@ -47,7 +47,7 @@ tar -xzf "$SRC/runtime/python-$ARCH.tar.gz" -C "$DEST" || fail "could not unpack
 PYBIN="$DEST/python/bin/python3"
 [ -e "$DEST/python/bin/python" ] || ln -s python3 "$DEST/python/bin/python"   # the topic-sorting step calls "python"
 "$PYBIN" -m pip install --quiet --no-index --find-links "$SRC/runtime/wheels-$ARCH" --disable-pip-version-check \
-  -r "$DEST/requirements-mac.txt" || fail "could not install the packages."
+  -r "$DEST/requirements-installer.txt" || fail "could not install the packages."
 xattr -dr com.apple.quarantine "$DEST" 2>/dev/null
 
 # 4. check the server starts

@@ -19,7 +19,7 @@ Expand-Archive $zip -DestinationPath $py -Force
 $pth = Join-Path $py "python311._pth"
 Set-Content $pth -Encoding ascii -Value @("python311.zip", ".", "Lib\site-packages", "import site")
 
-python -m pip install --target "$py\Lib\site-packages" -r (Join-Path $here "..\requirements.txt") --no-warn-script-location --disable-pip-version-check
+python -m pip install --target "$py\Lib\site-packages" -r (Join-Path $here "..\requirements-installer.txt") --no-warn-script-location --disable-pip-version-check
 if ($LASTEXITCODE) { throw "pip failed" }
 Get-ChildItem $py -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
 

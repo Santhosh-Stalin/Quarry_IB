@@ -49,7 +49,7 @@ def ensure_runtime():
         wheels = CACHE / f"wheels-{arch}"
         if not wheels.exists() or not any(wheels.iterdir()):
             wheels.mkdir(exist_ok=True)
-            cmd = [sys.executable, "-m", "pip", "download", "-r", str(ROOT / "requirements-mac.txt"), "-d", str(wheels),
+            cmd = [sys.executable, "-m", "pip", "download", "-r", str(ROOT / "requirements-installer.txt"), "-d", str(wheels),
                    "--only-binary=:all:", "--implementation", "cp", "--python-version", "3.11",
                    "--abi", "cp311", "--abi", "abi3", "--abi", "none"]
             for pl in plats:
@@ -72,7 +72,7 @@ def build(full):
     for d in ("server", "taxonomy", "pipeline"):
         items += list(files_under(ROOT / d, f"{top}/{d}"))
     items += list(files_under(ROOT / ".claude" / "commands", f"{top}/.claude/commands"))
-    for f in ("requirements-mac.txt", "LICENSE"):
+    for f in ("requirements-installer.txt", "LICENSE"):
         items.append((ROOT / f, f"{top}/{f}"))
     items.append((ROOT / "installer" / "register_claude.py", f"{top}/register_claude.py"))
     for p in sorted(HERE.glob("*.command")):

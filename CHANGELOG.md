@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.3 (December 2026)
+
+### Changed
+- The Windows installer is less than half the size: about 51 MB instead of 118 MB, and about 140 MB installed instead of about 300 MB. It no longer carries packages Quarry never uses. Imported papers and worksheets are the same.
+- Worksheets: a page now breaks at a paragraph or part boundary instead of between two lines of one sentence, so fewer questions are cut in the middle of a fraction or a sentence.
+- Worksheets: a mark scheme that fits on one page is kept together, so graphs are no longer sliced across two pages.
+- Worksheets: a section heading is kept with the start of its first question, instead of being left alone at the bottom of a page.
+
+### Added
+- Mac: a disk image (`Quarry-Mac-System.dmg`) built and tested on a real Mac, alongside the zip.
+
 ## 1.2.2 (December 2026)
 
 ### Added

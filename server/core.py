@@ -406,7 +406,7 @@ class Sheet:
         self.y += 32
 
     def section_bar(self, text, count_txt=""):
-        self.ensure(60)
+        self.ensure(240)   # keep a section heading with the start of its first question
         self.space(10)
         self.page.insert_text((MARGIN, self.y + 12), text, fontsize=12, fontname="hebo", color=INK)
         if count_txt:
@@ -490,7 +490,23 @@ class Sheet:
 
     @staticmethod
     def _best_cut(blank, lo, hi, min_len):
-        """Last all-white row at or before hi (but past lo+min_len), so text lines aren't sliced."""
+        """Where to cut an image that is taller than the room left. Cutting at the last blank row can fall between two
+        lines of one sentence, or between a fraction's numerator and its bar. A part or paragraph break is a wider
+        gap, so the widest gap in the lower part of the window wins; the last blank row is the fallback."""
+        start = lo + min_len
+        window_from = max(start, hi - int((hi - lo) * 0.45))
+        best, best_len, y = None, 0, hi - 1
+        while y > start:
+            if blank[y]:
+                end = y
+                while y > start and blank[y - 1]:
+                    y -= 1
+                run = end - y + 1
+                if y >= window_from and run > best_len:
+                    best, best_len = (y + end) // 2, run
+            y -= 1
+        if best is not None and best_len >= 6:
+            return best
         for y in range(hi - 1, lo + min_len, -1):
             if blank[y]:
                 return y
@@ -1005,11 +1021,13 @@ def _answer_block(sheet, q, n, keep, tmp):
     if q.get("type") == "mcq":
         sheet.text(f'{head}:  {q.get("answer") or "(answer missing)"}', size=10, font="hebo", gap=3)
         return
-    sheet.ensure(60)
-    sheet.text(head + ":  mark scheme", size=10, font="hebo", gap=2)
     ms = q.get("mark_scheme_images")
     if ms:
         img = trimmed_markscheme_image(q, keep, tmp) if keep else Path(q["dir"]) / ms[0]
+        sheet.ensure_block(28, img)   # a mark scheme that fits on one page is not split across two
+        sheet.text(head + ":  mark scheme", size=10, font="hebo", gap=2)
         sheet.image(img)
     else:
+        sheet.ensure(60)
+        sheet.text(head + ":  mark scheme", size=10, font="hebo", gap=2)
         sheet.text("(mark scheme image missing)", size=9, color=MUTED)
