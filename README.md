@@ -9,7 +9,7 @@
 Quarry turns the IB past papers you already own into a question bank sorted by syllabus topic.<br>
 Ask Claude for a topic and get a printable worksheet, with the mark scheme attached.
 
-[**Download for Windows**](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest) &nbsp;·&nbsp; [**Download for Mac**](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest/download/Quarry-Mac-System.zip) &nbsp;·&nbsp; [Website](https://quarry-ib.privaccc12.workers.dev/) &nbsp;·&nbsp; [Changelog](CHANGELOG.md) &nbsp;·&nbsp; [Email support](mailto:Quarry_support@proton.me)
+[**Download for Windows**](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest) &nbsp;·&nbsp; [**Download for Mac**](https://github.com/Santhosh-Stalin/Quarry_IB/releases/latest/download/Quarry-Mac-System.zip) &nbsp;·&nbsp; [Website](https://quarry-ib.santhosh-stalin-7737.workers.dev/) &nbsp;·&nbsp; [Changelog](CHANGELOG.md) &nbsp;·&nbsp; [Email support](mailto:Quarry_support@proton.me)
 
 Physics &nbsp;·&nbsp; Chemistry &nbsp;·&nbsp; Mathematics: analysis and approaches &nbsp;·&nbsp; HL and SL
 
