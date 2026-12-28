@@ -113,7 +113,7 @@ function show(r) {
   $("foundMsg").textContent = n
     ? n + (n === 1 ? " paper is ready to add, with its mark scheme." : " papers are ready to add, each with its mark scheme.")
     : "Quarry could not match any question paper with a mark scheme.";
-  $("readyList").innerHTML = r.ready.map(p => "<li>" + esc(p.label) + "<small>" + esc(p.paper) + " and " + esc(p.markscheme) + "</small></li>").join("");
+  $("readyList").innerHTML = r.ready.map(p => "<li>" + esc(p.label) + "<small>" + esc(p.paper) + " and " + esc(p.markscheme) + (p.tz_guessed ? ". The time zone is not printed on these files, so it was guessed from the order the papers were sat. Check it in the name above." : "") + "</small></li>").join("");
   $("notes").innerHTML = r.notes.length
     ? "<h2>Not used</h2>" + r.notes.map(x => '<div class="note"><strong>' + esc(x.file) + "</strong><br>" + esc(x.why) + "</div>").join("")
     : "";
@@ -150,7 +150,7 @@ function showDone(res) {
   $("done").hidden = false;
   let h = "";
   if (res.added.length) h += '<div class="note good"><strong>' + res.added.length + " paper" + (res.added.length === 1 ? "" : "s") + " added.</strong></div>"
-    + '<ul class="papers">' + res.added.map(a => "<li>" + esc(a.id) + "<small>" + a.questions + " questions, " + a.marks + " marks" + (a.check ? ". Some questions did not match their mark scheme and may be missing an answer." : "") + "</small></li>").join("") + "</ul>";
+    + '<ul class="papers">' + res.added.map(a => "<li>" + esc(a.id) + "<small>" + a.questions + " questions, " + a.marks + " marks" + (a.check ? ". Needs checking: " + (a.unlinked ? a.unlinked + " question" + (a.unlinked === 1 ? "" : "s") + " did not match a mark scheme answer. " : "") + "Open these questions in Quarry and look at them before you rely on them." + (a.details && a.details.length ? "<br>" + a.details.map(esc).join("<br>") + (a.more ? "<br>and " + a.more + " more" : "") : "") : "") + "</small></li>").join("") + "</ul>";
   if (res.already.length) h += '<div class="note"><strong>' + res.already.length + " already in your bank</strong>, so they were left as they are.</div>";
   if (res.failed.length) h += res.failed.map(f => '<div class="note"><strong>' + esc(f.id) + " could not be added.</strong><br>" + esc(f.why) + "</div>").join("");
   if (!res.added.length && !res.already.length && !res.failed.length) h = "<p>Nothing was added.</p>";

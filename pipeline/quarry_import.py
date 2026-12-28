@@ -41,8 +41,8 @@ def scan(files):
     """Identify and pair the PDFs. Returns what a person needs to see: papers that are ready and files that are not usable."""
     infos = [identify.identify(f) for f in files]
     jobs, problems = identify.pair(infos)
-    ready = [{"label": label(j["paper"], j["tz"]), "paper": j["paper"]["file"].name, "markscheme": j["markscheme"]["file"].name}
-             for j in jobs]
+    ready = [{"label": label(j["paper"], j["tz"]), "paper": j["paper"]["file"].name, "markscheme": j["markscheme"]["file"].name,
+              "tz_guessed": bool(j.get("tz_guessed"))} for j in jobs]
     ready.sort(key=lambda r: r["label"])
     notes = sorted({(Path(f).name, why) for f, why in problems})
     return jobs, ready, [{"file": f, "why": why} for f, why in notes]
@@ -69,7 +69,10 @@ def ingest(jobs, log):
     failed = [r for r in results.get("results", []) if "error" in r]
     return {
         "added": [{"id": r["paper_id"], "questions": r["questions"], "marks": r["marks"],
-                   "check": bool(r["paper_flags"] or r["problems"] or r["linked"] != r["questions"])} for r in added],
+                   "check": bool(r["paper_flags"] or r["problems"] or r["linked"] != r["questions"]),
+                   "unlinked": r["questions"] - r["linked"],
+                   "details": [str(x) for x in (list(r["paper_flags"]) + list(r["problems"]))[:6]],
+                   "more": max(0, len(r["paper_flags"]) + len(r["problems"]) - 6)} for r in added],
         "already": results.get("already_in_data", []),
         "failed": [{"id": r["paper_id"], "why": r["error"]} for r in failed],
     }

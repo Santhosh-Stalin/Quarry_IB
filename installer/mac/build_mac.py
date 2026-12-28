@@ -59,8 +59,8 @@ def ensure_runtime():
 
 def version():
     for line in (ROOT / "installer" / "quarry.iss").read_text(encoding="utf-8").splitlines():
-        if line.startswith("AppVersion="):
-            return line.split("=", 1)[1].strip()
+        if line.startswith("#define AppVer "):
+            return line.split('"')[1]
     return "unknown"
 
 

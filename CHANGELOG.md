@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.4 (December 2026)
+
+### Fixed
+- The importer could give a May paper the wrong time zone when the cover did not print one: adding only the TZ3 paper labelled it TZ1, which put the wrong ID on every question. It now reads the zone from the exam code, then from the mark scheme, then from the file name (such as `Physics_paper_1A_TZ3_HL.pdf`), and only guesses as a last resort.
+- When the time zone is a guess, the "Add papers" page says so before you add the paper.
+
+### Added
+- Papers that need checking now show why: how many questions did not match a mark scheme answer, and the first few problems found.
+- Windows: an "Update Quarry" entry in the Start menu that checks GitHub for a newer version and starts its installer. Your papers, worksheets and progress are kept.
+
 ## 1.2.3 (December 2026)
 
 ### Changed

@@ -1,3 +1,4 @@
+#define AppVer "1.2.4"
 ; IB Question Quarry installer (Inno Setup 6). Build with installer\build.ps1, which stages the
 ; bundled Python in installer\build\python and then compiles this script to installer\output\QuarrySetup.exe.
 ; build.ps1 -NoData compiles the system-only edition (QuarrySetup-System.exe): no question bank, no papers, no IB guides.
@@ -5,7 +6,7 @@
 [Setup]
 AppId={{6B0C1C6E-4F0B-4B1E-9C77-5A1E5C0A51B1}
 AppName=IB Question Quarry
-AppVersion=1.2.3
+AppVersion={#AppVer}
 AppPublisher=Quarry
 DefaultDirName={autopf}\Quarry
 DisableProgramGroupPage=yes
@@ -44,6 +45,7 @@ Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 ; private copy of Python with the packages, so nothing else needs installing
 Source: "build\python\*"; DestDir: "{app}\python"; Flags: recursesubdirs ignoreversion
 Source: "register_claude.py"; DestDir: "{app}\installer"; Flags: ignoreversion
+Source: "update_quarry.py"; DestDir: "{app}\installer"; Flags: ignoreversion
 Source: "host_setup.ps1"; DestDir: "{app}\installer"; Flags: ignoreversion
 
 [Dirs]
@@ -56,6 +58,7 @@ Name: "{app}\imports"
 
 [Icons]
 Name: "{autoprograms}\Add papers to Quarry"; Filename: "{app}\python\python.exe"; Parameters: """{app}\pipeline\quarry_import.py"""; WorkingDir: "{app}"; Comment: "Add your own IB papers to Quarry"
+Name: "{autoprograms}\Update Quarry"; Filename: "{app}\python\python.exe"; Parameters: """{app}\installer\update_quarry.py"""; WorkingDir: "{app}"; Comment: "Check for a newer Quarry"
 Name: "{autoprograms}\Quarry worksheets"; Filename: "{app}\worksheets"
 Name: "{autoprograms}\Uninstall Quarry"; Filename: "{uninstallexe}"
 
@@ -63,6 +66,7 @@ Name: "{autoprograms}\Uninstall Quarry"; Filename: "{uninstallexe}"
 Filename: "notepad.exe"; Parameters: """{app}\connector-info.txt"""; Description: "Show the connector address and token"; Flags: postinstall nowait skipifsilent; Check: HostWorked
 
 [UninstallDelete]
+Type: files; Name: "{app}\VERSION"
 Type: files; Name: "{app}\progress.json"
 Type: files; Name: "{app}\.env"
 Type: files; Name: "{app}\connector-info.txt"
@@ -167,6 +171,7 @@ var
 begin
   if CurStep = ssPostInstall then
   begin
+    SaveStringToFile(ExpandConstant('{app}\VERSION'), '{#AppVer}', False);
     if AppPage.Values[1] then
     begin
       HostTried := True;

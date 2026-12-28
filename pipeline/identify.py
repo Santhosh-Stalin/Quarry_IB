@@ -71,9 +71,16 @@ def identify(pdf):
         "subject_code": SUBJECTS[subject][0], "folder_name": SUBJECTS[subject][1],
         "level": level, "paper": paper, "year": year, "session": session, "pages": pages,
         "code": f"{code.group(1)}-{code.group(2)}" if code else None,
-        "tz": exam.group(5) if exam else None,
+        "tz": exam.group(5) if exam else _tz_from_name(pdf),
+        "tz_source": "cover" if exam else ("filename" if _tz_from_name(pdf) else None),
         "when": _when(date, text),
     }
+
+
+def _tz_from_name(pdf):
+    """The cover of many papers does not name the time zone, but the file name often does: Physics_paper_1A_TZ3_HL.pdf."""
+    m = re.search(r"(?<![A-Za-z])TZ\s*[_-]?([0-3])(?!\d)", Path(pdf).name, re.I)
+    return m.group(1) if m else None
 
 
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
@@ -113,18 +120,21 @@ def pair(infos):
         grp.sort(key=lambda p: (p["when"] or (), p["code"] or ""))
         if grp[0]["session"] == "November" and len(grp) == 1:
             grp[0]["tz"] = grp[0]["tz"] or "0"
+            grp[0]["tz_source"] = grp[0]["tz_source"] or "single"
             continue
         # the mark schemes of older papers print their time zone, so the n-th paper takes the n-th zone they name
         zones = sorted({s["tz"] for s in schemes if s["tz"] and _group_key(s)[:1] + _group_key(s)[1:2] + _group_key(s)[3:]
                         == key[:1] + key[1:2] + key[3:] and _family(s["paper"]) == _family(key[2])})
         if len(zones) == len(grp):
             for p, z in zip(grp, zones):
-                p["tz"] = p["tz"] or z
+                if not p["tz"]:
+                    p["tz"], p["tz_source"] = z, "markscheme"
         else:
             used = {p["tz"] for p in grp if p["tz"]}
             spare = iter(t for t in "123" if t not in used)
             for p in grp:
-                p["tz"] = p["tz"] or next(spare, "1")
+                if not p["tz"]:
+                    p["tz"], p["tz_source"] = next(spare, "1"), "guess"
     jobs, taken = [], set()
     for p in sorted(papers, key=lambda p: str(p["file"])):
         match = next((s for s in schemes if id(s) not in taken and s["code"] and s["code"] == p["code"]), None)
@@ -135,7 +145,10 @@ def pair(infos):
             match = exact[0] if len(exact) == 1 else (same[0] if len(same) == 1 and len(groups[_group_key(p)]) == 1 else None)
         if match:
             taken.add(id(match))
-            jobs.append({"paper": p, "markscheme": match, "tz": p["tz"]})
+            # a paper's own mark scheme often prints its time zone (an exam code ending /TZ3/XX/M): trust that over a guess
+            if p.get("tz_source") == "guess" and match["tz"]:
+                p["tz"], p["tz_source"] = match["tz"], "markscheme"
+            jobs.append({"paper": p, "markscheme": match, "tz": p["tz"], "tz_guessed": p.get("tz_source") == "guess"})
         else:
             problems.append((p["file"], "no mark scheme for this paper yet (add the mark scheme PDF too)"))
     for s in schemes:
