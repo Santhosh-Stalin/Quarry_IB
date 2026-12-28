@@ -41,8 +41,9 @@ def scan(files):
     """Identify and pair the PDFs. Returns what a person needs to see: papers that are ready and files that are not usable."""
     infos = [identify.identify(f) for f in files]
     jobs, problems = identify.pair(infos)
-    ready = [{"label": label(j["paper"], j["tz"]), "paper": j["paper"]["file"].name, "markscheme": j["markscheme"]["file"].name,
-              "tz_guessed": bool(j.get("tz_guessed"))} for j in jobs]
+    ready = [{"index": k, "label": label(j["paper"], j["tz"]), "paper": j["paper"]["file"].name,
+              "markscheme": j["markscheme"]["file"].name, "tz": j["tz"], "tz_guessed": bool(j.get("tz_guessed"))}
+             for k, j in enumerate(jobs)]
     ready.sort(key=lambda r: r["label"])
     notes = sorted({(Path(f).name, why) for f, why in problems})
     return jobs, ready, [{"file": f, "why": why} for f, why in notes]
@@ -79,7 +80,7 @@ def ingest(jobs, log):
 
 
 def untagged():
-    return sorted(d.name for d in DATA.glob("???-*-*-*-*-*-*") if (d / "questions.json").exists() and not (d / "topics.json").exists())
+    return sorted(d.name for d in DATA.glob("???-*-*-*-*-*") if (d / "questions.json").exists() and not (d / "topics.json").exists())
 
 
 def claude_found():
@@ -196,6 +197,11 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/add":
             if not ST.jobs:
                 return self.send(400, {"error": "Nothing to add yet."})
+            # the person can correct a time zone Quarry had to guess: ?tz=0:3,1:1 means paper 0 is TZ3, paper 1 is TZ1
+            for pair in parse_qs(url.query).get("tz", [""])[0].split(","):
+                k, _, z = pair.partition(":")
+                if k.isdigit() and int(k) < len(ST.jobs) and z in ("1", "2", "3"):
+                    ST.jobs[int(k)]["tz"] = z
             ST.busy, ST.lines = "adding", []
             threading.Thread(target=run_add, daemon=True).start()
             return self.send(200, {"ok": True})

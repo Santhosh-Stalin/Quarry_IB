@@ -4,7 +4,10 @@
 
 ### Fixed
 - The importer could give a May paper the wrong time zone when the cover did not print one: adding only the TZ3 paper labelled it TZ1, which put the wrong ID on every question. It now reads the zone from the exam code, then from the mark scheme, then from the file name (such as `Physics_paper_1A_TZ3_HL.pdf`), and only guesses as a last resort.
-- When the time zone is a guess, the "Add papers" page says so before you add the paper.
+- When the time zone is a guess, the "Add papers" page says so and lets you pick the right one before you add the paper.
+- After adding papers, the "Sort by topic now" step was never offered, so new papers stayed unsorted while the page said everything was sorted. It now appears.
+- Worksheets: a section heading (for example "D.2 Electric and magnetic fields") could be left alone at the bottom of a page while its first question started on the next. The heading now moves with its first question.
+- The "Add papers" page no longer mentions ChatGPT.
 
 ### Added
 - Papers that need checking now show why: how many questions did not match a mark scheme answer, and the first few problems found.

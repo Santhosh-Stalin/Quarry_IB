@@ -406,7 +406,7 @@ class Sheet:
         self.y += 32
 
     def section_bar(self, text, count_txt=""):
-        self.ensure(240)   # keep a section heading with the start of its first question
+        self.ensure(60)
         self.space(10)
         self.page.insert_text((MARGIN, self.y + 12), text, fontsize=12, fontname="hebo", color=INK)
         if count_txt:
@@ -924,11 +924,11 @@ def build_worksheet(topic, papers=None, years=None, sessions=None, level=None,
 
     answers, section_counts, current = [], {}, None
     for i, q in enumerate(rows, 1):
+        new_section = None
         if multi and sec[q["id"]] != current:
             current = sec[q["id"]]
             n_in = sum(1 for r in rows if sec[r["id"]] == current)
-            sheet.ensure(160)
-            sheet.section_bar(_topic_label(current, names), f"{n_in} question{'s' if n_in != 1 else ''}")
+            new_section = (_topic_label(current, names), f"{n_in} question{'s' if n_in != 1 else ''}")
         section_counts[sec[q["id"]]] = section_counts.get(sec[q["id"]], 0) + 1
 
         # which parts of a written question to keep
@@ -945,6 +945,10 @@ def build_worksheet(topic, papers=None, years=None, sessions=None, level=None,
         shown = [p for p in q.get("parts", []) if (not trimmed) or keep(p) or not p.get("removable")]
         given = context_parts(q, keep) if trimmed else set()
         n_lines = len(shown) if q.get("type") != "mcq" else len(q["topics"])
+        if new_section:
+            # a section heading is only drawn where its first question fits with it, never alone at a page bottom
+            sheet.ensure_block(70 + 52 + n_lines * 12, img)
+            sheet.section_bar(*new_section)
         sheet.ensure_block(52 + n_lines * 12, img)
         role = "main topic" if q["role"] == "primary" else "secondary topic"
         on_q = on_topic_marks(q, inc, exc)
